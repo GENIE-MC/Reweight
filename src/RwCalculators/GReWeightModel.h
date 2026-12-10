@@ -19,7 +19,8 @@
 #define _G_REWEIGHT_MODEL_BASE_H_
 
 // GENIE/Reweight includes
-#include "RwFramework/GReWeightI.h"
+#include "RwFramework/GReWeightI.hxx"
+#include <Framework/EventGen/XSecAlgorithmI.h>
 
 namespace genie {
 
@@ -37,10 +38,10 @@ namespace rew   {
   virtual bool AppliesTo (const EventRecord & event) const = 0;
 
   //! does the current weight calculator handle the input nuisance param?
-  virtual bool IsHandled (GSyst_t syst) const = 0;
+  virtual bool IsHandled () const = 0;
 
   //! update the value for the specified nuisance param
-  virtual void SetSystematic (GSyst_t syst, double val) = 0;
+  virtual void SetSystematic (double val) = 0;
 
   //!  set all nuisance parameters to default values
   virtual void Reset (void) = 0;
@@ -57,12 +58,15 @@ namespace rew   {
   //! If using the weight from the file, how many times should we check by calculating it ourself?
   virtual void SetNWeightChecks(int);
 
+  bool IsTweaked(const genie::EventRecord & event) {return false;};
+
+  double CalcSimpleWeight(const genie::EventRecord & event);
  protected:
    bool fUseOldWeightFromFile;
    int  fNWeightChecksToDo;
    int  fNWeightChecksDone;
    bool fFailedWeightCheck;
-
+   XSecAlgorithmI * fXSecModel;       ///< tweaked model
    std::string fName;
  };
 

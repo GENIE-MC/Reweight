@@ -1,0 +1,170 @@
+
+cmake_minimum_required(VERSION 3.15)
+
+project(GENIE_REWEIGHT
+    VERSION 2.0
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS ON)
+
+set(CMAKE_FIND_PACKAGE_PREFER_CONFIG ON)
+
+include(GNUInstallDirs)
+
+if(NOT DEFINED ENV{GENIE_REWEIGHT})
+    message(FATAL_ERROR "GENIE_REWEIGHT environment variable is not set")
+endif()
+
+set(CMAKE_INSTALL_PREFIX "$ENV{GENIE_REWEIGHT}" CACHE PATH
+    "Installation directory" FORCE)
+
+option(DEBUG_MESSAGES "Enable debug messages" OFF)
+
+
+find_package(ROOT REQUIRED COMPONENTS
+    Core
+    RIO
+    Tree
+    Physics
+    Hist
+    EG
+    HINTS "$ENV{ROOTSYS}"
+)
+
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(LOG4CPP REQUIRED IMPORTED_TARGET log4cpp)
+find_package(LibXml2 REQUIRED)
+find_program(GENIE_CONFIG_EXECUTABLE genie-config REQUIRED)
+
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --topsrcdir
+    OUTPUT_VARIABLE GENIE_INC_DIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+)
+
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --libdir
+    OUTPUT_VARIABLE GENIE_LIB_DIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+)
+
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --libs
+    OUTPUT_VARIABLE GENIE_LIBS
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+)
+
+message(STATUS "GENIE include directory: ${GENIE_INC_DIR}")
+message(STATUS "GENIE library directory: ${GENIE_LIB_DIR}")
+message(STATUS "GENIE libraries: ${GENIE_LIBS}")
+
+
+
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --has-lhapdf
+    OUTPUT_VARIABLE GENIE_HAS_LHAPDF
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+set(LHAPDF_INC "")
+set(LHAPDF_LIBS "")
+
+if(GENIE_HAS_LHAPDF STREQUAL "yes")
+
+    find_program(LHAPDF_CONFIG_EXECUTABLE lhapdf-config REQUIRED)
+
+    execute_process(
+        COMMAND ${LHAPDF_CONFIG_EXECUTABLE} --incdir
+        OUTPUT_VARIABLE LHAPDF_INC
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+
+    execute_process(
+        COMMAND ${LHAPDF_CONFIG_EXECUTABLE} --libs
+        OUTPUT_VARIABLE LHAPDF_LIBS
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+
+    message(STATUS "LHAPDF include directory: ${LHAPDF_INC}")
+    message(STATUS "LHAPDF libraries: ${LHAPDF_LIBS}")
+
+endif()
+
+separate_arguments(GENIE_LIBS_LIST
+    NATIVE_COMMAND "${GENIE_LIBS}"
+)
+
+add_library(GENIE::GENIE INTERFACE IMPORTED GLOBAL)
+
+set_target_properties(GENIE::GENIE PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${GENIE_INC_DIR}"
+    INTERFACE_LINK_LIBRARIES "${GENIE_LIBS_LIST}"
+)
+
+
+if(GENIE_HAS_LHAPDF STREQUAL "yes")
+
+    separate_arguments(LHAPDF_LIBS_LIST
+        NATIVE_COMMAND "${LHAPDF_LIBS}"
+    )
+
+    add_library(LHAPDF::LHAPDF INTERFACE IMPORTED GLOBAL)
+
+    set_target_properties(LHAPDF::LHAPDF PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${LHAPDF_INC}"
+        INTERFACE_LINK_LIBRARIES "${LHAPDF_LIBS_LIST}"
+    )
+
+endif()
+
+
+add_library(GENIE_REWEIGHT_DEPENDENCIES INTERFACE)
+
+target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+    INTERFACE
+        ROOT::Core
+        ROOT::RIO
+        ROOT::Tree
+        ROOT::Physics
+        ROOT::Hist
+        ROOT::EG
+        PkgConfig::LOG4CPP
+        LibXml2::LibXml2
+        GENIE::GENIE
+)
+
+if(GENIE_HAS_LHAPDF STREQUAL "yes")
+    target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+        INTERFACE LHAPDF::LHAPDF
+    )
+
+endif()
+target_compile_definitions(GENIE_REWEIGHT_DEPENDENCIES
+    INTERFACE
+        $<$<BOOL:${DEBUG_MESSAGES}>:DEBUG_MESSAGES>
+)
+
+
+add_subdirectory(src)
+
+
+install(
+    DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    OPTIONAL
+)
+
+install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/config/
+        DESTINATION config)
+
+    
+message(STATUS "Reweight install include directory: ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}")
+message(STATUS "Reweight install library directory: ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
+message(STATUS "Reweight install bin directory: ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}")
