@@ -7,6 +7,7 @@ src/make/Make.config_no_paths
 src/Framework/Conventions/GBuild.h
 src/Framework/Conventions/GVersion.h
 *.o
+*.so
 *.d
 *.pcm
 *.bak
@@ -19,3 +20,11 @@ src/Framework/Conventions/GVersion.h
 test.*
 test/*
 build/*
+*.cmake
+CMakeFiles/*
+CMakeCache.txt
+Makefile
+src/CMakeFiles/*
+src/*/CMakeFiles/*
+install_manifest.txt
+src/Apps/gRwght1Param
