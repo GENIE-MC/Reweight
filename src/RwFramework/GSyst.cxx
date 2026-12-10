@@ -1,4 +1,9 @@
 #include "RwFramework/GSyst.hxx"
+#include "RwFramework/GReweigthDial.h"
+#include <Framework/Messenger/Messenger.h>
+#include <Framework/Utils/XmlParserUtils.h>
+#include <iomanip>
+#include <Framework/Utils/StringUtils.h>
 
 namespace genie {
 namespace rew {
@@ -15,18 +20,18 @@ GSyst *GSyst::Instance(void) {
 
 bool GSyst::InsertDial(std::string dial, std::string location) {
   std::pair<std::unordered_map<std::string, std::string>::iterator, bool>
-      result = fDialLocations.emplace(dial, location);
+      result = fDialLocations.emplace(genie::utils::str::TrimSpaces(dial), genie::utils::str::TrimSpaces(location));
 
   return result.second;
 }
 
 bool GSyst::DialExists(std::string dial) {
-  return fDialLocations.find(dial) != fDialLocations.end();
+  return fDialLocations.find(genie::utils::str::TrimSpaces(dial)) != fDialLocations.end();
 }
 
 std::string GSyst::GetLocation(std::string dial) {
   std::unordered_map<std::string, std::string>::const_iterator it =
-      fDialLocations.find(dial);
+      fDialLocations.find(genie::utils::str::TrimSpaces(dial));
   if (it != fDialLocations.end()) {
     return it->second;
   }
@@ -37,7 +42,7 @@ bool GSyst::InsertMap(std::map<std::string, std::string> dialMap) {
   std::map<std::string, std::string>::const_iterator it;
 
   for (it = dialMap.begin(); it != dialMap.end(); ++it) {
-    if (!InsertDial(it->first, it->second)) {
+    if (!InsertDial(genie::utils::str::TrimSpaces(it->first), genie::utils::str::TrimSpaces(it->second))) {
       return false;
     }
   }
@@ -45,5 +50,71 @@ bool GSyst::InsertMap(std::map<std::string, std::string> dialMap) {
   return true;
 }
 
+void GSyst::Print(void) const {
+    std::unordered_map<std::string, std::string>::const_iterator it;
+
+    LOG("GSyst", pNOTICE)
+        << "Registered systematic dials: " << fDialLocations.size();
+
+    for (it = fDialLocations.begin(); it != fDialLocations.end(); ++it) {
+        LOG("GSyst", pNOTICE)
+            << "Dial: " << std::setw(30) << std::left << it->first
+            << " Location: " << it->second;
+    }
+}
+
+
+GReweigthDial GSyst::GetDial(std::string dial){
+    dial = genie::utils::str::TrimSpaces(dial);
+    GReweigthDial rval;
+    std::string RW = std::getenv("GENIE_REWEIGHT");
+    if (!DialExists(dial)) {
+        LOG("GSyst", pERROR)
+            << "Trying to load non existing dial " << dial
+            << " check your configs";
+
+        gAbortingInErr = true;
+        exit(1);
+    }
+    std::string xmlFile = RW + "/config/" + GetLocation(dial);
+#ifdef DEBUG_MESSAGES
+    LOG("GSyst", pNOTICE) << "Opening File " << xmlFile;
+#endif
+    xmlDocPtr xmlDoc = xmlParseFile(xmlFile.c_str());
+    if (!xmlDoc) {
+        LOG("GSyst", pERROR)
+            << "Could not load XML file: " << xmlFile;
+
+        gAbortingInErr = true;
+        exit(1);
+    }
+    std::string path = genie::utils::xml::GetString(xmlDoc, "Dials/path");
+#ifdef DEBUG_MESSAGES
+    LOG("GSyst", pNOTICE) << "Found path " << path;
+#endif
+    std::string model =
+        genie::utils::xml::GetString(xmlDoc, "Dials/model");
+#ifdef DEBUG_MESSAGES
+    LOG("GSyst", pNOTICE) << "Found path " << model;
+#endif    
+    std::string interaction =
+        genie::utils::xml::GetString(xmlDoc, "Dials/interaction");
+#ifdef DEBUG_MESSAGES
+    LOG("GSyst", pNOTICE) << "Found path " << interaction;
+#endif    
+    std::string dialNode = "Dials/" + dial;
+    double plusOneSigma =
+        genie::utils::xml::GetDouble(xmlDoc, dialNode + "/PlusOneSigma");
+    double minusOneSigma =
+        genie::utils::xml::GetDouble(xmlDoc, dialNode + "/MinusOneSigma");
+    rval.SetPath(path + "/" + dial);
+    rval.SetModel(model);
+    rval.SetInteraction(interaction);
+    rval.SetPlusOneSigma(plusOneSigma);
+    rval.SetMinusOneSigma(minusOneSigma);
+    xmlFreeDoc(xmlDoc);
+
+    return rval;
+}
 } // namespace rew
 } // namespace genie

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 
 <dials>
-   <dial name="BY-A">                   BY21StrucFunc.xml                  </dial>
-   <dial name="BY-B">                   BY21StrucFunc.xml                  </dial>
+   <dial name="BY-A">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
+   <dial name="BY-B">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
+   <dial name="BY-B">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
+
+   <dial name="DIS-CC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
+   <dial name="DIS-NC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
+   <dial name="DIS-EM-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
+
 </dials>

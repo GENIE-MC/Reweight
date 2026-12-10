@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 
-<messenger_config>
-  <priority msgstream="grwght1scan">             INFO </priority>
+<messenger_config> 
+  <priority msgstream="grwght1scan">              NOTICE </priority>
+  <priority msgstream="GSyst">                    NOTICE </priority>
+  <priority msgstream="InitReweight">             NOTICE </priority>
 </messenger_config>

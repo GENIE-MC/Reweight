@@ -3,6 +3,8 @@
 #include <map>
 #include <string>
 #include <unordered_map>
+#include "RwFramework/GReweigthDial.h"
+
 namespace genie {
 namespace rew {
 
@@ -13,6 +15,8 @@ public:
   bool DialExists(std::string dial);
   bool InsertMap(std::map<std::string, std::string> dialMap);
   std::string GetLocation(std::string);
+  void Print() const;
+  GReweigthDial GetDial(std::string dial);
 
 private:
   static GSyst *fInstance;

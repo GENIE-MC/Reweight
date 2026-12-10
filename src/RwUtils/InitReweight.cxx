@@ -25,16 +25,14 @@ void rew::rwutils::InitGenieReweight(int argc, char **argv) {
     exit(-1);
   }
   RunOpt::Instance()->BuildTune();
+  rew::rwutils::LoadDialsOverview();
 }
 
 bool rew::rwutils::LoadDialsOverview() {
   std::string RW = std::getenv("GENIE_REWEIGHT");
   for (const std::filesystem::directory_entry &entry :
-       std::filesystem::directory_iterator(std::filesystem::path(RW) /
-                                           "config")) {
-    if (!entry.is_directory() &&
-        !rew::rwutils::LoadDialsOverview(
-            std::filesystem::path(entry.path().string()) / "Dials.xml")) {
+       std::filesystem::directory_iterator(std::filesystem::path(RW) / "config")) {
+    if (entry.is_directory() && !rew::rwutils::LoadDialsOverview(std::filesystem::path(entry.path().string()) / "Dials.xml")) {
       LOG("InitReweight", pFATAL) << "Could not parse xml files.";
     }
   }

@@ -24,6 +24,7 @@
 #include <Framework/Utils/XSecSplineList.h>
 // Reweight includes
 #include "RwUtils/InitReweight.hxx"
+#include "RwFramework/GSyst.hxx"
 
 using namespace genie;
 
@@ -53,12 +54,8 @@ int main(int argc, char **argv) {
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
 
-  LOG("grwght1scan", pINFO)
-      << "\n"
-      << "\n** grwght1scan: Will start processing events promptly."
-      << "\nHere is a summary of inputs: "
-      << "\n\n";
-
+  rew::GSyst::Instance()->Print();
+  rew::GSyst::Instance()->GetDial("BY-A").Print();
   return 0;
 }
 //___________________________________________________________________
