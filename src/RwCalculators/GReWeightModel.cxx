@@ -13,7 +13,7 @@
 // GENIE/Generator includes
 #include <Framework/Messenger/Messenger.h>
 // GENIE/Reweight includes
-#include "RwCalculators/GReWeightModel.h"
+#include "RwCalculators/GReWeightModel.hxx"
 
 using namespace genie;
 using namespace genie::rew;

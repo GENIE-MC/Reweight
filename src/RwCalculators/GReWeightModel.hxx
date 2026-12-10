@@ -19,7 +19,7 @@
 #define _G_REWEIGHT_MODEL_BASE_H_
 
 // GENIE/Reweight includes
-#include "RwFramework/GReWeightI.hxx"
+#include "RwFramework/GReWeightI.h"
 #include <Framework/EventGen/XSecAlgorithmI.h>
 
 namespace genie {

@@ -155,11 +155,9 @@ target_compile_definitions(GENIE_REWEIGHT_DEPENDENCIES
 add_subdirectory(src)
 
 
-install(
-    DIRECTORY include/
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
-    OPTIONAL
-)
+install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/
+        DESTINATION include
+        FILES_MATCHING PATTERN "*.h" PATTERN "*.hxx" PATTERN "*.hpp")
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/config/
         DESTINATION config)

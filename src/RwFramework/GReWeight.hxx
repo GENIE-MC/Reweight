@@ -26,7 +26,7 @@
 #include <vector>
 
 // GENIE/Reweight includes
-#include "RwFramework/GReWeightI.hxx"
+#include "RwFramework/GReWeightI.h"
 
 namespace genie {
 
