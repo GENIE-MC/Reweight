@@ -23,6 +23,26 @@ set(CMAKE_INSTALL_PREFIX "$ENV{GENIE_REWEIGHT}" CACHE PATH
 
 option(DEBUG_MESSAGES "Enable debug messages" OFF)
 
+# ============================================================
+# PkgConfig + LOG4CPP + LibXml2
+# ============================================================
+
+find_package(PkgConfig REQUIRED)
+
+pkg_check_modules(LOG4CPP REQUIRED IMPORTED_TARGET log4cpp)
+
+find_package(LibXml2 REQUIRED)
+get_target_property(
+    LIBXML2_INCLUDE_DIRS
+    LibXml2::LibXml2
+    INTERFACE_INCLUDE_DIRECTORIES
+)
+message(STATUS "LibXml2 include dirs: ${LIBXML2_INCLUDE_DIRS}")
+
+
+# ============================================================
+# ROOT
+# ============================================================
 
 find_package(ROOT REQUIRED COMPONENTS
     Core
@@ -34,10 +54,6 @@ find_package(ROOT REQUIRED COMPONENTS
     HINTS "$ENV{ROOTSYS}"
 )
 
-find_package(PkgConfig REQUIRED)
-
-pkg_check_modules(LOG4CPP REQUIRED IMPORTED_TARGET log4cpp)
-find_package(LibXml2 REQUIRED)
 find_program(GENIE_CONFIG_EXECUTABLE genie-config REQUIRED)
 
 execute_process(
@@ -63,8 +79,60 @@ execute_process(
 
 message(STATUS "GENIE include directory: ${GENIE_INC_DIR}")
 message(STATUS "GENIE library directory: ${GENIE_LIB_DIR}")
-message(STATUS "GENIE libraries: ${GENIE_LIBS}")
 
+set(GENIE_ROOT_DICT_OPTIONS
+    -I${PROJECT_SOURCE_DIR}/src
+    -I${LIBXML2_INCLUDE_DIRS}
+    -I${GENIE_INC_DIR}
+)
+
+separate_arguments(GENIE_LIBS_LIST
+    NATIVE_COMMAND "${GENIE_LIBS}"
+)
+
+add_library(GENIE::GENIE INTERFACE IMPORTED GLOBAL)
+
+set_target_properties(GENIE::GENIE PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${GENIE_INC_DIR}"
+    INTERFACE_LINK_LIBRARIES "${GENIE_LIBS_LIST}"
+)
+
+
+# ============================================================
+# Professor2
+# ============================================================
+
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --has-professor2
+    OUTPUT_VARIABLE GENIE_HAS_PROFESSOR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+
+message(STATUS "GENIE enable professor: ${GENIE_HAS_PROFESSOR}")
+set(ENABLE_PROFESSOR FALSE)
+if(GENIE_HAS_PROFESSOR STREQUAL "yes")
+    set(PROFESSOR_CONFIG
+        "${GENIE_INC_DIR}/ExternalLibs/professor/bin/prof2-config"
+    )
+    if(NOT EXISTS "${PROFESSOR_CONFIG}")
+        message(FATAL_ERROR
+            "Professor configuration script not found: ${PROFESSOR_CONFIG}"
+        )
+    endif()
+    execute_process(
+        COMMAND "${PROFESSOR_CONFIG}" --includedir
+        OUTPUT_VARIABLE PROFESSOR_INCDIR
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        RESULT_VARIABLE PROFESSOR_RESULT
+    )
+    message(STATUS "Found Professor include: ${PROFESSOR_INCDIR}")
+    list(APPEND GENIE_ROOT_DICT_OPTIONS "-I${PROFESSOR_INCDIR}" )
+endif()
+
+
+# ============================================================
+# LHAPDF
+# ============================================================
 
 
 execute_process(
@@ -72,12 +140,12 @@ execute_process(
     OUTPUT_VARIABLE GENIE_HAS_LHAPDF
     OUTPUT_STRIP_TRAILING_WHITESPACE
 )
-
+message(STATUS "GENIE enable LHAPDF: ${GENIE_HAS_LHAPDF}")
 set(LHAPDF_INC "")
 set(LHAPDF_LIBS "")
 
-if(GENIE_HAS_LHAPDF STREQUAL "yes")
 
+if(GENIE_HAS_LHAPDF STREQUAL "yes")
     find_program(LHAPDF_CONFIG_EXECUTABLE lhapdf-config REQUIRED)
 
     execute_process(
@@ -92,25 +160,6 @@ if(GENIE_HAS_LHAPDF STREQUAL "yes")
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
 
-    message(STATUS "LHAPDF include directory: ${LHAPDF_INC}")
-    message(STATUS "LHAPDF libraries: ${LHAPDF_LIBS}")
-
-endif()
-
-separate_arguments(GENIE_LIBS_LIST
-    NATIVE_COMMAND "${GENIE_LIBS}"
-)
-
-add_library(GENIE::GENIE INTERFACE IMPORTED GLOBAL)
-
-set_target_properties(GENIE::GENIE PROPERTIES
-    INTERFACE_INCLUDE_DIRECTORIES "${GENIE_INC_DIR}"
-    INTERFACE_LINK_LIBRARIES "${GENIE_LIBS_LIST}"
-)
-
-
-if(GENIE_HAS_LHAPDF STREQUAL "yes")
-
     separate_arguments(LHAPDF_LIBS_LIST
         NATIVE_COMMAND "${LHAPDF_LIBS}"
     )
@@ -122,7 +171,13 @@ if(GENIE_HAS_LHAPDF STREQUAL "yes")
         INTERFACE_LINK_LIBRARIES "${LHAPDF_LIBS_LIST}"
     )
 
+
+    message(STATUS "LHAPDF include directory: ${LHAPDF_INC}")
+    message(STATUS "LHAPDF libraries: ${LHAPDF_LIBS}")
+    list(APPEND GENIE_ROOT_DICT_OPTIONS "-I${LHAPDF_INC}")
 endif()
+
+
 
 
 add_library(GENIE_REWEIGHT_DEPENDENCIES INTERFACE)
@@ -144,11 +199,12 @@ if(GENIE_HAS_LHAPDF STREQUAL "yes")
     target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
         INTERFACE LHAPDF::LHAPDF
     )
-
 endif()
+
 target_compile_definitions(GENIE_REWEIGHT_DEPENDENCIES
     INTERFACE
         $<$<BOOL:${DEBUG_MESSAGES}>:DEBUG_MESSAGES>
+        $<$<BOOL:${ENABLE_PROFESSOR}>:ENABLE_PROFESSOR>
 )
 
 

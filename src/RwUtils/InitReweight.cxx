@@ -58,7 +58,7 @@ bool rew::rwutils::LoadDialsOverview(std::filesystem::path filename) {
   }
 
   std::map<std::string, std::string> dialMap;
-  rew::XML::ReadMap(
+  rew::rwutils::ReadMap(
       root, "dial", "name", dialMap, [](const std::string &s) { return s; },
       [](const std::string &s) { return s; });
 

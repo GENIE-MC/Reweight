@@ -101,17 +101,25 @@ GReweigthDial GSyst::GetDial(std::string dial){
         genie::utils::xml::GetString(xmlDoc, "Dials/interaction");
 #ifdef DEBUG_MESSAGES
     LOG("GSyst", pNOTICE) << "Found path " << interaction;
-#endif    
+#endif
     std::string dialNode = "Dials/" + dial;
     double plusOneSigma =
         genie::utils::xml::GetDouble(xmlDoc, dialNode + "/PlusOneSigma");
     double minusOneSigma =
         genie::utils::xml::GetDouble(xmlDoc, dialNode + "/MinusOneSigma");
+    bool shape = genie::utils::xml::GetBool(xmlDoc, dialNode + "/shape");
+    if (plusOneSigma == -999999 || minusOneSigma == -999999) {
+        LOG("GSyst", pERROR) << "Could not read PlusOneSigma or MinusOneSigma range for " << dial << ", check your config";
+        // ToDo, use some standard values in this case
+        gAbortingInErr = true;
+        exit(1);
+    }
     rval.SetPath(path + "/" + dial);
     rval.SetModel(model);
     rval.SetInteraction(interaction);
     rval.SetPlusOneSigma(plusOneSigma);
     rval.SetMinusOneSigma(minusOneSigma);
+    rval.SetShapeReweight(shape);
     xmlFreeDoc(xmlDoc);
 
     return rval;

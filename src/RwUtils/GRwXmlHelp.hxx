@@ -11,7 +11,7 @@
 
 namespace genie {
 namespace rew {
-namespace XML {
+namespace rwutils {
 
 template <typename T, typename Convert>
 bool ReadList(xmlNodePtr parent, const char *elementName, std::vector<T> &out,

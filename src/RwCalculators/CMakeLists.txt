@@ -1,11 +1,9 @@
-
 # ============================================================
 # RwCalculators
 # ============================================================
 
 # Automatically collect all .cxx files
-file(GLOB RwCalculators_SOURCES
-    CONFIGURE_DEPENDS
+file(GLOB RwCalculators_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/*.cxx"
 )
 
@@ -15,8 +13,27 @@ if(NOT RwCalculators_SOURCES)
     )
 endif()
 
+# Automatically collect all headers for ROOT dictionary generation
+file(GLOB RwCalculators_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.hxx"
+)
+
+# Exclude LinkDef.h
+list(FILTER RwCalculators_HEADERS EXCLUDE REGEX "LinkDef\\.h$")
+# Generate ROOT dictionary
+ROOT_GENERATE_DICTIONARY(
+    RwCalculatorsDict
+    ${RwCalculators_HEADERS}
+    LINKDEF ${CMAKE_CURRENT_SOURCE_DIR}/LinkDef.h
+    OPTIONS
+        ${GENIE_ROOT_DICT_OPTIONS}
+)
+
+# Build shared library including the generated ROOT dictionary
 add_library(RwCalculators SHARED
     ${RwCalculators_SOURCES}
+    ${CMAKE_CURRENT_BINARY_DIR}/RwCalculatorsDict.cxx
 )
 
 target_include_directories(RwCalculators

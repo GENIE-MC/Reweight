@@ -1,11 +1,9 @@
-
 # ============================================================
 # RwUtils
 # ============================================================
 
 # Automatically collect all .cxx files
-file(GLOB RwUtils_SOURCES
-    CONFIGURE_DEPENDS
+file(GLOB RwUtils_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/*.cxx"
 )
 
@@ -15,8 +13,28 @@ if(NOT RwUtils_SOURCES)
     )
 endif()
 
+# Automatically collect all headers for ROOT dictionary generation
+file(GLOB RwUtils_HEADERS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.hxx"
+)
+
+# Exclude LinkDef.h
+list(FILTER RwUtils_HEADERS EXCLUDE REGEX "LinkDef\\.h$")
+
+# Generate ROOT dictionary
+ROOT_GENERATE_DICTIONARY(
+    RwUtilsDict
+    ${RwUtils_HEADERS}
+    LINKDEF ${CMAKE_CURRENT_SOURCE_DIR}/LinkDef.h
+    OPTIONS
+        ${GENIE_ROOT_DICT_OPTIONS}
+)
+
+# Build shared library including the generated ROOT dictionary
 add_library(RwUtils SHARED
     ${RwUtils_SOURCES}
+    ${CMAKE_CURRENT_BINARY_DIR}/RwUtilsDict.cxx
 )
 
 target_include_directories(RwUtils
