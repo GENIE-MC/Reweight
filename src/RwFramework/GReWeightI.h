@@ -19,31 +19,30 @@
 #define _G_REWEIGHT_ABC_H_
 
 // GENIE/Generator includes
-#include "Framework/EventGen/EventRecord.h"
-#include "Framework/Interaction/ScatteringType.h"
+#include <Framework/EventGen/EventRecord.h>
+#include <Framework/Interaction/ScatteringType.h>
+#include <Framework/Algorithm/Algorithm.h>
 
+#include "RwFramework/GSystDial.hxx"
 namespace genie {
 
 class EventRecord;
 
 namespace rew {
 
-class GReWeightI {
+class GReWeightI : public Algorithm {
 public:
-  virtual ~GReWeightI() {}
-
-  //
-  // define the GReWeightI interface
-  //
+  GReWeightI(std::string name) : Algorithm(name) {};
+  GReWeightI(std::string name, std::string config) : Algorithm(name, config) {};
 
   //! does the current weight calculator handle this type of event?
   virtual bool AppliesTo(const EventRecord &event) const = 0;
 
   //! does the current weight calculator handle the input nuisance param?
-  virtual bool IsHandled() const = 0;
+  bool IsHandled (GSystDial syst) const {return syst.GetCalculator() == Id().Name();};
 
   //! update the value for the specified nuisance param
-  virtual void SetSystematic(double val) = 0;
+  void SetSystematic (GSystDial *syst) {if (syst) fCurrSyst = syst;};
 
   //!  set all nuisance parameters to default values
   virtual void Reset(void) = 0;
@@ -65,6 +64,7 @@ public:
 
 protected:
   GReWeightI() {}
+  GSystDial *fCurrSyst;
 };
 
 } // namespace rew

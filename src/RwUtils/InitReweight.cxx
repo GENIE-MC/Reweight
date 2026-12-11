@@ -1,12 +1,13 @@
 
 #include "RwUtils/InitReweight.hxx"
+#include "RwFramework/GSyst.hxx"
+#include "RwUtils/GRwXmlHelp.hxx"
+#include <Framework/Algorithm/AlgConfigPool.h>
 #include <Framework/Messenger/Messenger.h>
 #include <Framework/Utils/AppInit.h>
 #include <Framework/Utils/CmdLnArgParser.h>
 #include <Framework/Utils/RunOpt.h>
 #include <Framework/Utils/XmlParserUtils.h>
-#include "RwFramework/GSyst.hxx"
-#include "RwUtils/GRwXmlHelp.hxx"
 
 using namespace genie;
 
@@ -31,8 +32,11 @@ void rew::rwutils::InitGenieReweight(int argc, char **argv) {
 bool rew::rwutils::LoadDialsOverview() {
   std::string RW = std::getenv("GENIE_REWEIGHT");
   for (const std::filesystem::directory_entry &entry :
-       std::filesystem::directory_iterator(std::filesystem::path(RW) / "config")) {
-    if (entry.is_directory() && !rew::rwutils::LoadDialsOverview(std::filesystem::path(entry.path().string()) / "Dials.xml")) {
+       std::filesystem::directory_iterator(std::filesystem::path(RW) /
+                                           "config")) {
+    if (entry.is_directory() &&
+        !rew::rwutils::LoadDialsOverview(
+            std::filesystem::path(entry.path().string()) / "Dials.xml")) {
       LOG("InitReweight", pFATAL) << "Could not parse xml files.";
     }
   }

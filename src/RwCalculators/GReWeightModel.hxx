@@ -18,59 +18,57 @@
 #ifndef _G_REWEIGHT_MODEL_BASE_H_
 #define _G_REWEIGHT_MODEL_BASE_H_
 
-// GENIE/Reweight includes
-#include "RwFramework/GReWeightI.h"
+// GENIE includes
+#include <Framework/EventGen/EventRecord.h>
 #include <Framework/EventGen/XSecAlgorithmI.h>
+// Reweight includes
+#include "RwFramework/GReWeightI.h"
 
 namespace genie {
+namespace rew {
 
-class EventRecord;
-
-namespace rew   {
-
- class GReWeightModel : public GReWeightI
- {
- public:
+class GReWeightModel : public GReWeightI {
+public:
   GReWeightModel(std::string name);
+  GReWeightModel(std::string name, std::string config);
   ~GReWeightModel();
 
   //! does the current weight calculator handle this type of event?
-  virtual bool AppliesTo (const EventRecord & event) const = 0;
-
-  //! does the current weight calculator handle the input nuisance param?
-  virtual bool IsHandled () const = 0;
-
-  //! update the value for the specified nuisance param
-  virtual void SetSystematic (double val) = 0;
+  virtual bool AppliesTo(const EventRecord &event) const = 0;
 
   //!  set all nuisance parameters to default values
-  virtual void Reset (void) = 0;
+  virtual void Reset(void) = 0;
 
   //! propagate updated nuisance parameter values to actual MC, etc
-  virtual void Reconfigure (void) = 0;
+  virtual void Reconfigure(void) = 0;
 
-  //! calculate a weight for the input event using the current nuisance param values
-  virtual double CalcWeight (const genie::EventRecord & event) = 0;
+  //! calculate a weight for the input event using the current nuisance param
+  //! values
+  virtual double CalcWeight(const genie::EventRecord &event) = 0;
 
-  //! Should we calculate the old weight ourselves, or use the one from the input tree? Default on.
+  //! Should we calculate the old weight ourselves, or use the one from the
+  //! input tree? Default on.
   virtual void UseOldWeightFromFile(bool);
 
-  //! If using the weight from the file, how many times should we check by calculating it ourself?
+  //! If using the weight from the file, how many times should we check by
+  //! calculating it ourself?
   virtual void SetNWeightChecks(int);
 
-  bool IsTweaked(const genie::EventRecord & event) {return false;};
+  virtual XSecAlgorithmI *GetXSecAlgorithm(const genie::EventRecord &event) = 0;
 
-  double CalcSimpleWeight(const genie::EventRecord & event);
- protected:
-   bool fUseOldWeightFromFile;
-   int  fNWeightChecksToDo;
-   int  fNWeightChecksDone;
-   bool fFailedWeightCheck;
-   XSecAlgorithmI * fXSecModel;       ///< tweaked model
-   std::string fName;
- };
+  bool IsTweaked(const genie::EventRecord &event) { return false; };
 
-} // rew   namespace
-} // genie namespace
+  double CalcSimpleWeight(const genie::EventRecord &event);
+
+protected:
+  bool fUseOldWeightFromFile;
+  int fNWeightChecksToDo;
+  int fNWeightChecksDone;
+  bool fFailedWeightCheck;
+  std::string fName;
+};
+
+} // namespace rew
+} // namespace genie
 
 #endif

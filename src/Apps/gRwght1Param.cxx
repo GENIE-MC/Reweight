@@ -23,8 +23,9 @@
 #include <Framework/Utils/StringUtils.h>
 #include <Framework/Utils/XSecSplineList.h>
 // Reweight includes
-#include "RwUtils/InitReweight.hxx"
+#include "RwCalculators/GReWeightNuXSecDIS.hxx"
 #include "RwFramework/GSyst.hxx"
+#include "RwUtils/InitReweight.hxx"
 
 using namespace genie;
 
@@ -56,6 +57,7 @@ int main(int argc, char **argv) {
 
   rew::GSyst::Instance()->Print();
   rew::GSyst::Instance()->GetDial("BY-A").Print();
+  rew::GReWeightNuXSecDIS *f = new rew::GReWeightNuXSecDIS;
   return 0;
 }
 //___________________________________________________________________

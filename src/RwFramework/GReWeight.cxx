@@ -57,7 +57,6 @@ GReWeightI *GReWeight::WghtCalc(string name) {
   return 0;
 }
 
-
 //____________________________________________________________________________
 double GReWeight::CalcWeight(const genie::EventRecord &event) {
   // calculate weight for all tweaked physics parameters

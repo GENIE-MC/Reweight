@@ -20,59 +20,44 @@ using namespace genie::rew;
 
 ClassImp(GReWeightIORecord)
 
-GReWeightIORecord::GReWeightIORecord()
-   : TObject(),
-     fOrigEvtNum(-1)
-{
+    GReWeightIORecord::GReWeightIORecord()
+    : TObject(), fOrigEvtNum(-1) {
 
-   fRWResults.clear();
-
+  fRWResults.clear();
 }
 
-GReWeightIORecord::GReWeightIORecord( const GReWeightIORecord& rwrec )
-   : TObject()
-{
+GReWeightIORecord::GReWeightIORecord(const GReWeightIORecord &rwrec)
+    : TObject() {
 
-   this->Copy(rwrec);
-
+  this->Copy(rwrec);
 }
 
-GReWeightIORecord::GReWeightIORecord( TRootIOCtor* )
-   : TObject(),
-     fOrigEvtNum(-1)
-{
+GReWeightIORecord::GReWeightIORecord(TRootIOCtor *)
+    : TObject(), fOrigEvtNum(-1) {
 
-   fRWResults.clear();
-
+  fRWResults.clear();
 }
 
-void GReWeightIORecord::Reset()
-{
+void GReWeightIORecord::Reset() {
 
-   fOrigEvtNum=-1;
-   fRWResults.clear();
+  fOrigEvtNum = -1;
+  fRWResults.clear();
 
-   return;
-
+  return;
 }
 
+void GReWeightIORecord::Copy(const GReWeightIORecord &rwrec) {
 
-void GReWeightIORecord::Copy( const GReWeightIORecord& rwrec )
-{
+  this->Reset();
+  fOrigEvtNum = rwrec.fOrigEvtNum;
+  fRWResults = rwrec.fRWResults;
 
-   this->Reset();
-   fOrigEvtNum    = rwrec.fOrigEvtNum; 
-   fRWResults     = rwrec.fRWResults;
-   
-   return;
-
+  return;
 }
 
-void GReWeightIORecord::Insert( const double twk, const double wt )
-{
-   
-   fRWResults.push_back( GReWeightInfo(twk,wt) );
+void GReWeightIORecord::Insert(const double twk, const double wt) {
 
-   return;
+  fRWResults.push_back(GReWeightInfo(twk, wt));
 
+  return;
 }

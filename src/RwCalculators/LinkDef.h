@@ -8,6 +8,7 @@
 #pragma link C++ namespace genie::rew;
 
 #pragma link C++ class genie::rew::GReWeightModel;
+#pragma link C++ class genie::rew::GReWeightNuXSecDIS;
 
 #pragma link C++ ioctortype TRootIOCtor;
 

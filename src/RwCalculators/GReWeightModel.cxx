@@ -19,9 +19,9 @@ using namespace genie;
 using namespace genie::rew;
 
 //_______________________________________________________________________________________
-GReWeightModel::GReWeightModel(std::string name)
-    : GReWeightI(), fUseOldWeightFromFile(true), fNWeightChecksToDo(20),
-      fNWeightChecksDone(0), fFailedWeightCheck(false), fName(name) {}
+GReWeightModel::GReWeightModel(std::string name) : GReWeightI(name) {}
+GReWeightModel::GReWeightModel(std::string name, std::string config)
+    : GReWeightI(name, config) {}
 //_______________________________________________________________________________________
 GReWeightModel::~GReWeightModel() {
   if (fFailedWeightCheck && fUseOldWeightFromFile) {
@@ -44,7 +44,8 @@ double GReWeightModel::CalcSimpleWeight(const genie::EventRecord &event) {
     return 1;
   Interaction *interaction = event.Summary();
   interaction->KinePtr()->UseSelectedKinematics();
-  double wght = fXSecModel->XSec(interaction, kPSxyfE) / event.DiffXSec();
+  double wght =
+      GetXSecAlgorithm(event)->XSec(interaction, kPSxyfE) / event.DiffXSec();
   interaction->KinePtr()->ClearRunningValues();
   return wght;
 }

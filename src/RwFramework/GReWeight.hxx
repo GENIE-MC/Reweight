@@ -50,11 +50,11 @@ public:
                      GReWeightI *wcalc); ///< add concrete weight calculator,
                                          ///< transfers ownership
   GReWeightI *WghtCalc(string name);     ///< access a weight calculator by name
-//  GSystSet &Systematics(void) { return fSystSet; }; ///< set of enabled systematic params & values
-//  void Reconfigure(void); ///< reconfigure weight calculators with new params
+  //  GSystSet &Systematics(void) { return fSystSet; }; ///< set of enabled
+  //  systematic params & values void Reconfigure(void); ///< reconfigure weight
+  //  calculators with new params
   double CalcWeight(
       const genie::EventRecord &event); ///< calculate weight for input event
-
 
   const std::vector<std::string> &WghtCalcNames() const;
 

@@ -2,13 +2,13 @@
 
 
 <Dials>
+ <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
  <path type="string">  SFAlg </path>
- <model type="string" > BY21StrucFunc </model> 
- <interaction type="string"> CCDIS </interaction> 
 
  <BY-A>
     <PlusOneSigma  type="double">  0.1 </PlusOneSigma>
     <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <Method type="string"> simple </Method>
  </BY-A>
 
  <BY-B>

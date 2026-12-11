@@ -1,9 +1,9 @@
 #ifndef _G_SYST_H_
 #define _G_SYST_H_
+#include "RwFramework/GSystDial.hxx"
 #include <map>
 #include <string>
 #include <unordered_map>
-#include "RwFramework/GReweigthDial.h"
 
 namespace genie {
 namespace rew {
@@ -16,7 +16,7 @@ public:
   bool InsertMap(std::map<std::string, std::string> dialMap);
   std::string GetLocation(std::string);
   void Print() const;
-  GReweigthDial GetDial(std::string dial);
+  GSystDial GetDial(std::string dial);
 
 private:
   static GSyst *fInstance;

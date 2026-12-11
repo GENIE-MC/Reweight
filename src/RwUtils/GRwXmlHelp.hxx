@@ -117,7 +117,7 @@ inline xmlNodePtr FindNodeByAttribute(xmlNodePtr root, const char *nodeName,
 
   return nullptr;
 }
-} // namespace XML
+} // namespace rwutils
 } // namespace rew
-} // namespace GENIE
+} // namespace genie
 #endif

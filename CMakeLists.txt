@@ -212,7 +212,7 @@ add_subdirectory(src)
 
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/
-        DESTINATION include
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
         FILES_MATCHING PATTERN "*.h" PATTERN "*.hxx" PATTERN "*.hpp")
 
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/config/
