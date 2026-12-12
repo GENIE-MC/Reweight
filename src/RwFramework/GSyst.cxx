@@ -127,5 +127,20 @@ GSystDial GSyst::GetDial(std::string dial) {
 
   return rval;
 }
+
+GReWeightModel *GSyst::GetCalculator(GSystDial *dial) {
+  return GetCalculator(dial->GetCalculator());
+}
+
+GReWeightModel *GSyst::GetCalculator(std::string dial) {
+  AlgId id(dial, "Default");
+  Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
+  if (!algdef) {
+    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << dial;
+    exit(1);
+  }
+  return dynamic_cast<GReWeightModel *>(algdef);
+}
+
 } // namespace rew
 } // namespace genie

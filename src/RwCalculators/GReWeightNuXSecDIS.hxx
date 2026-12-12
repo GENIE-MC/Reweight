@@ -18,8 +18,8 @@ public:
   void Configure(std::string /*param_set*/){};
   // implement the GReWeightI interface
   bool AppliesTo(const EventRecord &event) const;
-  void Reset(void) {};
-  void Reconfigure(void) {};
+  void Reset(void);
+  void Reconfigure(void);
   double CalcWeight(const EventRecord &event);
   XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
 
@@ -28,12 +28,21 @@ private:
                                         AlgFactory *algf, Registry *global);
   void LoadConfig(void) {};
   void Initialize();
+  bool fhandleCharm = false;
   XSecAlgorithmI *fXSecModelCCDef; ///< default model
   XSecAlgorithmI *fXSecModelCC;    ///< tweaked model
+  Registry *fXSecModelCCReg;
   XSecAlgorithmI *fXSecModelNCDef; ///< default model
   XSecAlgorithmI *fXSecModelNC;    ///< tweaked model
+  Registry *fXSecModelNCReg;
   XSecAlgorithmI *fXSecModelEMDef; ///< default model
   XSecAlgorithmI *fXSecModelEM;    ///< tweaked model
+  Registry *fXSecModelEMReg;
+
+  XSecAlgorithmI *fXSecModelCharmDef; ///< default model
+  XSecAlgorithmI *fXSecModelCharm;    ///< tweaked model
+  Registry *fXSecModelCharmReg; 
+
   //  XSecAlgorithmI * fXSecModelCharmDef;    ///< default model
   //  XSecAlgorithmI * fXSecModelCharm;       ///< tweaked model
 };

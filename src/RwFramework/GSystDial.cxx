@@ -56,17 +56,7 @@ double GSystDial::GetMinusOneSigma() const { return fn1sigma; }
 double GSystDial::GetNominalValue() const { return fnominalValue; }
 
 std::string GSystDial::GetReweightMethod() const { return fMethod; }
-/*
-GReWeightModel *GSystDial::GetCalculatorInstance() const {
-  AlgId id(GetCalculator(),"Default");
-  Algorithm * algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
-  if (!algdef) {
-      LOG("GSyst", pERROR) << "Cannot instantiate calculator " <<
-GetCalculator(); exit(1);
-  }
-  return dynamic_cast<GReWeightModel*>(algdef);
-}
-*/
+
 void GSystDial::Print() const {
   LOG("GReweigthDial", pNOTICE)
       << "GReweigthDial:\n"

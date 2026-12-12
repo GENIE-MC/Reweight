@@ -27,6 +27,7 @@ public:
   std::string GetPath() const;
   std::string GetCalculator() const;
   double GetPlusOneSigma() const;
+  double GetCurrentValue() { return 1; }
   double GetMinusOneSigma() const;
   double GetNominalValue() const;
   std::string GetReweightMethod() const;

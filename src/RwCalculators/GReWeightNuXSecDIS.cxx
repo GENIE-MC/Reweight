@@ -20,14 +20,24 @@ GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
 }
 
 bool GReWeightNuXSecDIS::AppliesTo(const EventRecord &event) const {
-  return event.Summary()->ProcInfo().ScatteringTypeId() == kScDeepInelastic;
+  return event.Summary()->ProcInfo().IsDeepInelastic() || 
+         (event.Summary()->ExclTag().IsCharmEvent() && fhandleCharm &&
+        event.Summary()->ProcInfo().IsDeepInelastic() );
 }
 
 double GReWeightNuXSecDIS::CalcWeight(const EventRecord &event) {
   return CalcSimpleWeight(event);
 }
 XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
-  return fXSecModelCCDef;
+  Interaction *interaction = event.Summary();
+  if (interaction->ProcInfo().IsWeakCC())
+    return fXSecModelCC;
+  else if (interaction->ProcInfo().IsWeakNC())
+    return fXSecModelNC;
+  else if (interaction->ProcInfo().IsEM())
+    return fXSecModelEM;
+  else
+    return nullptr;
 }
 
 void GReWeightNuXSecDIS::Initialize() {
@@ -35,11 +45,24 @@ void GReWeightNuXSecDIS::Initialize() {
   Registry *global = pool->GlobalParameterList();
   AlgFactory *algf = AlgFactory::Instance();
   fXSecModelCCDef = GetConfiguredDISModel("DIS-CC", algf, global);
-  fXSecModelCC = fXSecModelCCDef;
+  fXSecModelCC = GetConfiguredDISModel("DIS-CC", algf, global);
+  fXSecModelCCReg = new Registry(fXSecModelCC->GetConfig());
   fXSecModelNCDef = GetConfiguredDISModel("DIS-NC", algf, global);
-  fXSecModelNC = fXSecModelNCDef;
+  fXSecModelNC = GetConfiguredDISModel("DIS-NC", algf, global);
+  fXSecModelNCReg = new Registry(fXSecModelNC->GetConfig());
   fXSecModelEMDef = GetConfiguredDISModel("DIS-EM", algf, global);
-  fXSecModelEM = fXSecModelEMDef;
+  fXSecModelEM = GetConfiguredDISModel("DIS-EM", algf, global);
+  fXSecModelEMReg = new Registry(fXSecModelEM->GetConfig());
+
+  std::string key = "XSecModel@genie::EventGenerator/DIS-CC-CHARM";
+  AlgId disId(global->GetAlg(key));
+  if (disId.Name() == "genie::BYCharmXSec"){
+    fhandleCharm = true;
+  fXSecModelCharmDef = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
+  fXSecModelCharm = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
+  fXSecModelCharmReg = new Registry(fXSecModelEM->GetConfig());
+  }
+
 }
 
 XSecAlgorithmI *
@@ -49,12 +72,12 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 
   RgAlg disAlgId = global->GetAlg(key);
   AlgId disId(disAlgId);
-#ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pINFO)
+  // #ifdef DEBUG_MESSAGES
+  LOG("GReWeightNuXSecDIS", pNOTICE)
       << "Selected cross-section algorithm: " << disId.Name() << "/"
       << disId.Config();
-#endif
-  // Instantiate an independently owned cross-section algorithm
+  // #endif
+  //  Instantiate an independently owned cross-section algorithm
   Algorithm *disXSec = algf->AdoptAlgorithm(disId.Name(), disId.Config());
 
   if (!disXSec) {
@@ -97,4 +120,33 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   }
 
   return xsecModel;
+}
+
+void GReWeightNuXSecDIS::Reconfigure() {
+  fXSecModelCCReg->Set(fCurrSyst->GetPath(),
+                       1 + fCurrSyst->GetCurrentValue() *
+                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelCC->Configure(*fXSecModelCCReg);
+
+  fXSecModelEMReg->Set(fCurrSyst->GetPath(),
+                       1 + fCurrSyst->GetCurrentValue() *
+                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelEM->Configure(*fXSecModelEMReg);
+
+  fXSecModelNCReg->Set(fCurrSyst->GetPath(),
+                       1 + fCurrSyst->GetCurrentValue() *
+                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelNC->Configure(*fXSecModelEMReg);
+}
+
+void GReWeightNuXSecDIS::Reset() {
+  fXSecModelEMReg = new Registry(fXSecModelEMDef->GetConfig());
+  fXSecModelCCReg = new Registry(fXSecModelCCDef->GetConfig());
+  fXSecModelNCReg = new Registry(fXSecModelNCDef->GetConfig());
+  fXSecModelCharmReg = new Registry(fXSecModelCharmDef->GetConfig());
+
+  fXSecModelNC->Configure(*fXSecModelNCReg);
+  fXSecModelEM->Configure(*fXSecModelEMReg);
+  fXSecModelCC->Configure(*fXSecModelCCReg);
+  fXSecModelCharm->Configure(*fXSecModelCharmReg);
 }

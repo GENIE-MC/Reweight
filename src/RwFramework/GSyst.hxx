@@ -1,5 +1,6 @@
 #ifndef _G_SYST_H_
 #define _G_SYST_H_
+#include "RwCalculators/GReWeightModel.hxx"
 #include "RwFramework/GSystDial.hxx"
 #include <map>
 #include <string>
@@ -17,6 +18,8 @@ public:
   std::string GetLocation(std::string);
   void Print() const;
   GSystDial GetDial(std::string dial);
+  GReWeightModel *GetCalculator(GSystDial *dial);
+  GReWeightModel *GetCalculator(std::string dial);
 
 private:
   static GSyst *fInstance;

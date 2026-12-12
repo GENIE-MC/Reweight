@@ -23,8 +23,9 @@
 #include <Framework/Utils/StringUtils.h>
 #include <Framework/Utils/XSecSplineList.h>
 // Reweight includes
-#include "RwCalculators/GReWeightNuXSecDIS.hxx"
+#include "RwCalculators/GReWeightModel.hxx"
 #include "RwFramework/GSyst.hxx"
+#include "RwFramework/GSystDial.hxx"
 #include "RwUtils/InitReweight.hxx"
 
 using namespace genie;
@@ -55,9 +56,9 @@ int main(int argc, char **argv) {
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
 
-  rew::GSyst::Instance()->Print();
-  rew::GSyst::Instance()->GetDial("BY-A").Print();
-  rew::GReWeightNuXSecDIS *f = new rew::GReWeightNuXSecDIS;
+  rew::GSystDial dial = rew::GSyst::Instance()->GetDial("BY-A");
+  rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
+  LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(dial);
   return 0;
 }
 //___________________________________________________________________
