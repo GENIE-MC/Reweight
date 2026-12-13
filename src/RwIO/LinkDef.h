@@ -7,7 +7,6 @@
 #pragma link C++ namespace genie;
 #pragma link C++ namespace genie::rew;
 
-
 #pragma link C++ class genie::rew::GReWeightInfo;
 #pragma link C++ class genie::rew::GReWeightIORecord;
 #pragma link C++ class genie::rew::GReWeightIOBranchDesc;

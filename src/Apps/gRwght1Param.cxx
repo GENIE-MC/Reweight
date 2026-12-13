@@ -34,13 +34,14 @@ void GetCommandLineArgs(int argc, char **argv);
 void PrintSyntax(log4cpp::Priority::PriorityLevel p = pFATAL);
 void GetEventRange(Long64_t nev_in_file, Long64_t &nfirst, Long64_t &nlast);
 
-std::string
-    gOptInpFilename; ///< name for input file (contains input event tree)
+std::string gOptInpFilename =
+    "test.root"; ///< name for input file (contains input event tree)
 std::string
     gOptOutFilename; ///< name for output file (contains the output weight tree)
 Long64_t gOptNEvt1;  ///< range of events to process (1st input, if any)
 Long64_t gOptNEvt2;  ///< range of events to process (2nd input, if any)
-int gOptInpNTwk;     ///< # of tweaking dial values in the specified range
+
+int gOptInpNTwk;      ///< # of tweaking dial values in the specified range
 long int gOptRanSeed; ///< random number seed
 double gOptFDDelta;   ///< finite-diff step for cov-propagation calcs (<=0: use
                       ///< built-in default)
@@ -58,7 +59,30 @@ int main(int argc, char **argv) {
 
   rew::GSystDial dial = rew::GSyst::Instance()->GetDial("BY-A");
   rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
-  LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(dial);
+  calc->SetSystematic(&dial);
+  LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
+  TTree *tree = 0;
+  NtpMCTreeHeader *thdr = 0;
+  TFile file(gOptInpFilename.c_str(), "READ");
+  tree = dynamic_cast<TTree *>(file.Get("gtree"));
+  thdr = dynamic_cast<NtpMCTreeHeader *>(file.Get("header"));
+  LOG("grwght1scan", pNOTICE) << "Input tree header: " << *thdr;
+  if (!tree) {
+    LOG("grwght1scan", pFATAL)
+        << "Can't find a GHEP tree in input file: " << file.GetName();
+    gAbortingInErr = true;
+    PrintSyntax();
+    exit(1);
+  }
+  NtpMCEventRecord *mcrec = 0;
+  EventRecord &event = *(mcrec->event);
+  tree->SetBranchAddress("gmcrec", &mcrec);
+  tree->GetEntry(0);
+  Long64_t nev_in_file = tree->GetEntries();
+  for (int i = 0; i < 10; i++) {
+    calc->GetDial()->SetCurrentSigma(RandomGen::Instance()->RndGen().Gaus());
+    calc->CalcWeight(event);
+  }
   return 0;
 }
 //___________________________________________________________________

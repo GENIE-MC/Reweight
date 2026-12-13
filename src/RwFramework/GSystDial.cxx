@@ -41,13 +41,16 @@ void GSystDial::SetCalculator(std::string calculator) {
   fcalculator = calculator;
 }
 void GSystDial::SetPlusOneSigma(double p) { fp1sigma = p > 0 ? p : -p; }
-void GSystDial::SetMinusOneSigma(double n) { fn1sigma = n > 0 ? n : -n; }
+void GSystDial::SetMinusOneSigma(double n) { fn1sigma = n < 0 ? n : -n; }
 void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
+void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
 void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
 
 std::string GSystDial::GetPath() const { return fpath; }
 
 std::string GSystDial::GetCalculator() const { return fcalculator; }
+
+double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 
 double GSystDial::GetPlusOneSigma() const { return fp1sigma; }
 

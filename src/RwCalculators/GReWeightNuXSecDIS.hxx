@@ -41,7 +41,7 @@ private:
 
   XSecAlgorithmI *fXSecModelCharmDef = nullptr; ///< default model
   XSecAlgorithmI *fXSecModelCharm = nullptr;    ///< tweaked model
-  Registry *fXSecModelCharmReg = nullptr; 
+  Registry *fXSecModelCharmReg = nullptr;
 
   //  XSecAlgorithmI * fXSecModelCharmDef;    ///< default model
   //  XSecAlgorithmI * fXSecModelCharm;       ///< tweaked model

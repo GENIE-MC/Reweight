@@ -22,12 +22,13 @@ public:
   void SetReweightMethod(std::string method);
   void SetPlusOneSigma(double p);
   void SetMinusOneSigma(double n);
+  void SetCurrentSigma(double value);
   void SetNominalValue(double value);
 
   std::string GetPath() const;
   std::string GetCalculator() const;
   double GetPlusOneSigma() const;
-  double GetCurrentValue() { return 1; }
+  double GetCurrentSigma() const;
   double GetMinusOneSigma() const;
   double GetNominalValue() const;
   std::string GetReweightMethod() const;
@@ -41,7 +42,7 @@ private:
   std::string fpath = "";
   std::string fcalculator = "";
   std::string fMethod = "simple";
-
+  double fCurrValue = 0.0;
   double fnominalValue = 0.0;
   double fp1sigma = 0.0;
   double fn1sigma = 0.0;

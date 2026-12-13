@@ -20,9 +20,9 @@ GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
 }
 
 bool GReWeightNuXSecDIS::AppliesTo(const EventRecord &event) const {
-  return event.Summary()->ProcInfo().IsDeepInelastic() || 
+  return event.Summary()->ProcInfo().IsDeepInelastic() ||
          (event.Summary()->ExclTag().IsCharmEvent() && fhandleCharm &&
-        event.Summary()->ProcInfo().IsDeepInelastic() );
+          event.Summary()->ProcInfo().IsDeepInelastic());
 }
 
 double GReWeightNuXSecDIS::CalcWeight(const EventRecord &event) {
@@ -38,7 +38,12 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
     return fXSecModelEM;
   else if (interaction->ExclTag().IsCharmEvent())
     return fXSecModelCharm;
-  else
+  else if (AppliesTo(event)) {
+    LOG("GReWeightNuXSecDIS", pFATAL)
+        << "Could not find XSecAlgorithm for an handled event, aborting";
+    gAbortingInErr = true;
+    exit(1);
+  } else
     return nullptr;
 }
 
@@ -58,13 +63,12 @@ void GReWeightNuXSecDIS::Initialize() {
 
   std::string key = "XSecModel@genie::EventGenerator/DIS-CC-CHARM";
   AlgId disId(global->GetAlg(key));
-  if (disId.Name() == "genie::BYCharmXSec"){
+  if (disId.Name() == "genie::BYCharmXSec") {
     fhandleCharm = true;
-  fXSecModelCharmDef = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
-  fXSecModelCharm = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
-  fXSecModelCharmReg = new Registry(fXSecModelEM->GetConfig());
+    fXSecModelCharmDef = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
+    fXSecModelCharm = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
+    fXSecModelCharmReg = new Registry(fXSecModelEM->GetConfig());
   }
-
 }
 
 XSecAlgorithmI *
@@ -125,19 +129,16 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 }
 
 void GReWeightNuXSecDIS::Reconfigure() {
-  fXSecModelCCReg->Set(fCurrSyst->GetPath(),
-                       1 + fCurrSyst->GetCurrentValue() *
-                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelCCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
+                                                 fCurrSyst->GetPlusOneSigma());
   fXSecModelCC->Configure(*fXSecModelCCReg);
 
-  fXSecModelEMReg->Set(fCurrSyst->GetPath(),
-                       1 + fCurrSyst->GetCurrentValue() *
-                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelEMReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
+                                                 fCurrSyst->GetPlusOneSigma());
   fXSecModelEM->Configure(*fXSecModelEMReg);
 
-  fXSecModelNCReg->Set(fCurrSyst->GetPath(),
-                       1 + fCurrSyst->GetCurrentValue() *
-                               fCurrSyst->GetPlusOneSigma());
+  fXSecModelNCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
+                                                 fCurrSyst->GetPlusOneSigma());
   fXSecModelNC->Configure(*fXSecModelEMReg);
 }
 
