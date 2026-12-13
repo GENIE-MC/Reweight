@@ -36,6 +36,8 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
     return fXSecModelNC;
   else if (interaction->ProcInfo().IsEM())
     return fXSecModelEM;
+  else if (interaction->ExclTag().IsCharmEvent())
+    return fXSecModelCharm;
   else
     return nullptr;
 }

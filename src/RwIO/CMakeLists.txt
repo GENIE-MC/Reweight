@@ -49,6 +49,15 @@ target_link_libraries(RwIO
         GENIE_REWEIGHT_DEPENDENCIES
 )
 
+# Installation
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwIODict.rootmap
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwIODict_rdict.pcm
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    OPTIONAL
+)
+
 install(
     TARGETS RwIO
     EXPORT GENIE_REWEIGHTTargets

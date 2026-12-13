@@ -48,6 +48,15 @@ target_link_libraries(RwCalculators
         GENIE_REWEIGHT_DEPENDENCIES
 )
 
+# Installation
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwCalculatorsDict.rootmap
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwCalculatorsDict_rdict.pcm
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    OPTIONAL
+)
+
 install(
     TARGETS RwCalculators
     EXPORT GENIE_REWEIGHTTargets

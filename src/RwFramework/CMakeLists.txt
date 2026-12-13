@@ -48,6 +48,15 @@ target_link_libraries(RwFramework
         GENIE_REWEIGHT_DEPENDENCIES
 )
 
+# Installation
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwFrameworkDict.rootmap
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwFrameworkDict_rdict.pcm
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    OPTIONAL
+)
+
 install(
     TARGETS RwFramework
     EXPORT GENIE_REWEIGHTTargets

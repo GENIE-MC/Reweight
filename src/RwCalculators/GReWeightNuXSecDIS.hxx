@@ -29,19 +29,19 @@ private:
   void LoadConfig(void) {};
   void Initialize();
   bool fhandleCharm = false;
-  XSecAlgorithmI *fXSecModelCCDef; ///< default model
-  XSecAlgorithmI *fXSecModelCC;    ///< tweaked model
-  Registry *fXSecModelCCReg;
-  XSecAlgorithmI *fXSecModelNCDef; ///< default model
-  XSecAlgorithmI *fXSecModelNC;    ///< tweaked model
-  Registry *fXSecModelNCReg;
-  XSecAlgorithmI *fXSecModelEMDef; ///< default model
-  XSecAlgorithmI *fXSecModelEM;    ///< tweaked model
-  Registry *fXSecModelEMReg;
+  XSecAlgorithmI *fXSecModelCCDef = nullptr; ///< default model
+  XSecAlgorithmI *fXSecModelCC = nullptr;    ///< tweaked model
+  Registry *fXSecModelCCReg = nullptr;
+  XSecAlgorithmI *fXSecModelNCDef = nullptr; ///< default model
+  XSecAlgorithmI *fXSecModelNC = nullptr;    ///< tweaked model
+  Registry *fXSecModelNCReg = nullptr;
+  XSecAlgorithmI *fXSecModelEMDef = nullptr; ///< default model
+  XSecAlgorithmI *fXSecModelEM = nullptr;    ///< tweaked model
+  Registry *fXSecModelEMReg = nullptr;
 
-  XSecAlgorithmI *fXSecModelCharmDef; ///< default model
-  XSecAlgorithmI *fXSecModelCharm;    ///< tweaked model
-  Registry *fXSecModelCharmReg; 
+  XSecAlgorithmI *fXSecModelCharmDef = nullptr; ///< default model
+  XSecAlgorithmI *fXSecModelCharm = nullptr;    ///< tweaked model
+  Registry *fXSecModelCharmReg = nullptr; 
 
   //  XSecAlgorithmI * fXSecModelCharmDef;    ///< default model
   //  XSecAlgorithmI * fXSecModelCharm;       ///< tweaked model

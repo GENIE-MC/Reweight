@@ -49,6 +49,15 @@ target_link_libraries(RwUtils
         GENIE_REWEIGHT_DEPENDENCIES
 )
 
+# Installation
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwUtilsDict.rootmap
+        ${CMAKE_CURRENT_BINARY_DIR}/libRwUtilsDict_rdict.pcm
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    OPTIONAL
+)
+
 install(
     TARGETS RwUtils
     EXPORT GENIE_REWEIGHTTargets
