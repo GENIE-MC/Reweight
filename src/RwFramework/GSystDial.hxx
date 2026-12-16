@@ -31,6 +31,7 @@ public:
   double GetCurrentSigma() const;
   double GetMinusOneSigma() const;
   double GetNominalValue() const;
+  double GetValue() const;
   std::string GetReweightMethod() const;
   // GReWeightModel *GetCalculatorInstance    () const ;
 

@@ -41,7 +41,7 @@ void GSystDial::SetCalculator(std::string calculator) {
   fcalculator = calculator;
 }
 void GSystDial::SetPlusOneSigma(double p) { fp1sigma = p > 0 ? p : -p; }
-void GSystDial::SetMinusOneSigma(double n) { fn1sigma = n < 0 ? n : -n; }
+void GSystDial::SetMinusOneSigma(double n) { fn1sigma = n > 0 ? n : -n; }
 void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
 void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
 void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
@@ -57,6 +57,15 @@ double GSystDial::GetPlusOneSigma() const { return fp1sigma; }
 double GSystDial::GetMinusOneSigma() const { return fn1sigma; }
 
 double GSystDial::GetNominalValue() const { return fnominalValue; }
+
+double GSystDial::GetValue() const {
+   double sigma = fCurrValue > 0 ? fCurrValue * fp1sigma : fCurrValue * fn1sigma;
+#ifdef DEBUG_MESSAGES
+   LOG("GsystDial", pDEBUG) << "Getting current value " << fnominalValue << " * " << (1 + sigma) << " for current sigma " << fCurrValue << ": " << (fCurrValue > 0 ? fCurrValue * fp1sigma : fCurrValue * fn1sigma);
+#endif
+   return fnominalValue * (1 + sigma);
+   
+}
 
 std::string GSystDial::GetReweightMethod() const { return fMethod; }
 

@@ -130,29 +130,18 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 }
 
 void GReWeightNuXSecDIS::Reconfigure() {
-  fXSecModelCCReg->Set(
-      fCurrSyst->GetPath(),
-      fCurrSyst->GetNominalValue() *
-          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
-  // #ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pNOTICE)
+  fXSecModelCCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetValue());
+#ifdef DEBUG_MESSAGES
+  LOG("GReWeightNuXSecDIS", pDEBUG)
       << "Setting dial " << fCurrSyst->GetPath() << " to "
-      << fCurrSyst->GetNominalValue() *
-             (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma());
-  // #endif
+      << fCurrSyst->GetValue();
+#endif
   fXSecModelCC->Configure(*fXSecModelCCReg);
 
-  fXSecModelEMReg->Set(
-      fCurrSyst->GetPath(),
-      fCurrSyst->GetNominalValue() *
-          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
+  fXSecModelEMReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetValue());
   fXSecModelEM->Configure(*fXSecModelEMReg);
 
-  fXSecModelNCReg->Set(
-      fCurrSyst->GetPath(),
-      fCurrSyst->GetNominalValue() *
-          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
-  fXSecModelNC->Configure(*fXSecModelEMReg);
+  fXSecModelNCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetValue());
 }
 void GReWeightNuXSecDIS::InitDial(){
   assert(fXSecModelCCReg->GetDouble(fCurrSyst->GetPath()) ==

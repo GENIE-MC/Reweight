@@ -80,6 +80,7 @@ int main(int argc, char **argv) {
   EventRecord &event = *(mcrec->event);
 
   Long64_t nev_in_file = tree->GetEntries();
+  calc->GetDial()->Print();
   for (int i = 0; i < 4; i++) {
     double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 0.1);
     calc->GetDial()->SetCurrentSigma(currsyst);
