@@ -38,6 +38,7 @@ std::string gOptInpFilename =
     "../test.root"; ///< name for input file (contains input event tree)
 std::string
     gOptOutFilename; ///< name for output file (contains the output weight tree)
+std::string selectedDial;
 Long64_t gOptNEvt1;  ///< range of events to process (1st input, if any)
 Long64_t gOptNEvt2;  ///< range of events to process (2nd input, if any)
 
@@ -57,7 +58,7 @@ int main(int argc, char **argv) {
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
 
-  rew::GSystDial dial = rew::GSyst::Instance()->GetDial("DIS-CC-XSecScale");
+  rew::GSystDial dial = rew::GSyst::Instance()->GetDial(selectedDial);
   rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
   calc->SetSystematic(&dial);
   LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
@@ -81,10 +82,9 @@ int main(int argc, char **argv) {
 
   Long64_t nev_in_file = tree->GetEntries();
   calc->GetDial()->Print();
-  for (int i = 0; i < 4; i++) {
-    double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 0.1);
+  for (int i = 0; i < 10; i++) {
+    double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 1);
     calc->GetDial()->SetCurrentSigma(currsyst);
-
     calc->Reconfigure();
 
     LOG("grwht", pNOTICE) << "Weight: " << calc->CalcWeight(event)
@@ -115,6 +115,15 @@ void GetCommandLineArgs(int argc, char **argv) {
   if (parser.OptionExists('f')) {
     LOG("grwght1scan", pINFO) << "Reading event sample filename";
     gOptInpFilename = parser.ArgAsString('f');
+  }
+
+  if (parser.OptionExists("dial")){
+    selectedDial = parser.ArgAsString("dial");
+  } else {
+    exit(1);
+  }
+  if (!rew::GSyst::Instance()->DialExists(selectedDial)){
+    exit(1);
   }
   // Get the splines file
   if (parser.OptionExists("cross-sections")) {

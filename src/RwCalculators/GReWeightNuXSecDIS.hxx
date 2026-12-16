@@ -23,6 +23,7 @@ public:
   double CalcWeight(const EventRecord &event);
   XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
   void InitDial();
+  void CheckConfiguration();
 
 private:
   XSecAlgorithmI *GetConfiguredDISModel(const std::string &process,
@@ -30,15 +31,10 @@ private:
   void LoadConfig(void) {};
   void Initialize();
   bool fhandleCharm = false;
-  XSecAlgorithmI *fXSecModelCCDef = nullptr; ///< default model
-  XSecAlgorithmI *fXSecModelCC = nullptr;    ///< tweaked model
-  Registry *fXSecModelCCReg = nullptr;
-  XSecAlgorithmI *fXSecModelNCDef = nullptr; ///< default model
-  XSecAlgorithmI *fXSecModelNC = nullptr;    ///< tweaked model
-  Registry *fXSecModelNCReg = nullptr;
-  XSecAlgorithmI *fXSecModelEMDef = nullptr; ///< default model
-  XSecAlgorithmI *fXSecModelEM = nullptr;    ///< tweaked model
-  Registry *fXSecModelEMReg = nullptr;
+  XSecAlgorithmI *fXSecModelDef = nullptr; ///< default model
+  XSecAlgorithmI *fXSecModel = nullptr;    ///< tweaked model
+  Registry *fXSecModelReg = nullptr;
+
 
   XSecAlgorithmI *fXSecModelCharmDef = nullptr; ///< default model
   XSecAlgorithmI *fXSecModelCharm = nullptr;    ///< tweaked model
