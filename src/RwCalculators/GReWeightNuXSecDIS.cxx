@@ -20,9 +20,8 @@ GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
 }
 
 bool GReWeightNuXSecDIS::AppliesTo(const EventRecord &event) const {
-  return event.Summary()->ProcInfo().IsDeepInelastic() ||
-         (event.Summary()->ExclTag().IsCharmEvent() && fhandleCharm &&
-          event.Summary()->ProcInfo().IsDeepInelastic());
+  return event.Summary()->ProcInfo().IsDeepInelastic() &&
+        (!event.Summary()->ExclTag().IsCharmEvent() || fhandleCharm);
 }
 
 double GReWeightNuXSecDIS::CalcWeight(const EventRecord &event) {
