@@ -57,7 +57,13 @@ int main(int argc, char **argv) {
   GetCommandLineArgs(argc, argv);
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
-
+  LOG("grwht", pNOTICE) << "Checking if dial exists: " << selectedDial ;
+  if (!rew::GSyst::Instance()->DialExists(selectedDial)){
+    LOG("grwht", pNOTICE) << "Dia does not exist";
+    rew::GSyst::Instance()->Print();
+    gAbortingInErr = true;
+    exit(1);
+  }
   rew::GSystDial dial = rew::GSyst::Instance()->GetDial(selectedDial);
   rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
   calc->SetSystematic(&dial);
@@ -95,7 +101,7 @@ int main(int argc, char **argv) {
 }
 //___________________________________________________________________
 void GetCommandLineArgs(int argc, char **argv) {
-  LOG("grwght1scan", pINFO) << "*** Parsing command line arguments";
+  LOG("grwght1scan", pNOTICE) << "*** Parsing command line arguments";
 
   // Common run options. Set defaults and read.
   CmdLnArgParser parser(argc, argv);
@@ -122,9 +128,7 @@ void GetCommandLineArgs(int argc, char **argv) {
   } else {
     exit(1);
   }
-  if (!rew::GSyst::Instance()->DialExists(selectedDial)){
-    exit(1);
-  }
+
   // Get the splines file
   if (parser.OptionExists("cross-sections")) {
     LOG("grwght1scan", pINFO) << "Loading cross-section splines";
@@ -142,6 +146,7 @@ void GetCommandLineArgs(int argc, char **argv) {
       xssl->LoadFromXml(trimmed, /*keep=*/i > 0);
     }
   }
+  LOG("grwght1scan", pNOTICE) << "Finished command line";
 }
 
 //_________________________________________________________________________________

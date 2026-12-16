@@ -1,0 +1,180 @@
+<Dials>
+ <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
+ <path type="string"> SFAlg/DISNuclModel </path>
+
+ <!-- JG Nuclear Model parameters -->
+ <JG-NuclModel-c0>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-c0>
+
+ <JG-NuclModel-c1>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-c1>
+
+ <JG-NuclModel-c2>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-c2>
+
+ <JG-NuclModel-a0>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a0>
+
+
+ <JG-NuclModel-a1>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a1>
+
+ <JG-NuclModel-a2>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a2>
+
+ <JG-NuclModel-a3>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a3>
+
+ <JG-NuclModel-a4>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a4>
+
+ <JG-NuclModel-a5>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a5>
+
+ <JG-NuclModel-a6>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a6>
+
+ <JG-NuclModel-a7>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a7>
+
+ <JG-NuclModel-a8>
+    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </JG-NuclModel-a8>
+
+
+
+ <JG-NuclModel-Da>
+    <PlusOneSigma  type="double"> 0.01907452 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.01907452 </MinusOneSigma>
+ </JG-NuclModel-Da>
+
+ <JG-NuclModel-Db>
+    <PlusOneSigma  type="double"> 0.67127220 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.67127220 </MinusOneSigma>
+ </JG-NuclModel-Db>
+
+ <JG-NuclModel-Dc>
+    <PlusOneSigma  type="double"> 2.46628954 </PlusOneSigma>
+    <MinusOneSigma type="double"> 2.46628954 </MinusOneSigma>
+ </JG-NuclModel-Dc>
+
+ <JG-NuclModel-Dd>
+    <PlusOneSigma  type="double"> 3.26922531 </PlusOneSigma>
+    <MinusOneSigma type="double"> 3.26922531 </MinusOneSigma>
+ </JG-NuclModel-Dd>
+
+ <JG-NuclModel-De>
+    <PlusOneSigma  type="double"> 1.48386025 </PlusOneSigma>
+    <MinusOneSigma type="double"> 1.48386025 </MinusOneSigma>
+ </JG-NuclModel-De>
+
+</Dials>
+
+<!--
+Errors extracted by refitting the chosen function to Table IX in journals.aps.org/prd/pdf/10.1103/PhysRevD.49.4348 
+Coarse bins
+x     | C(x)*deltaC(x)  | a(x) + deltaa(x)
+0.130 | 0.997+0.009     | 0.01082+0.0034
+0.220 | 0.998+0.007     | 0.0020+0.0025
+0.300 | 1.001+0.008     | 0.00042+0.0026
+0.400 | 0.99920.007     | —0.0092+0.0022
+0.500 | 1.009+0.007     | —0.0234+0.0022
+0.600 | 1.008+0.006     | —0.0340+0.0020
+0.700 | 1.010+0.007     | —0.0411+0.0022
+0.800 | 1.008%0.010     | —0.0149+0.0041
+
+Fine Bins:
+x     | C(x)*deltaC(x)  | a(x) + deltaa(x)
+0.125   | 0.99220.009   |     0.0140+0.0036
+0.145   | 1.002+0.010   |     0.0049+0.0047
+0.205   | 0.997+0.008   |     0.0050+0.0029
+0.235   | 1.000+0.009   |     —0.0013+0.0031
+0.265   | 1.007+0.010   |     —0.00282+0.0042
+0.295   | 0.999+0.008   |     0.0023+0.0028
+0.325   | 1.002+0.009   |     —0.0044+0.0037
+0.360   | 1.004+0.009   |     —0.0047+0.0030
+0.400   | 0.998+0.007   |     —0.010520.0024
+0.440   | 1.008+0.008   |     —0.0147+0.0029
+0.480   | 1.006+0.008   |     —0.0205+0.0025
+0.520   | 1.012+0.008   |     —0.0276+0.0025
+0.560   | 1.011+0.007   |     —0.0289+0.0025
+0.600   | 1.010+0.007   |     —0.0346+0.0023
+0.640   | 1.016%0.008   |     —0.0400+0.0025
+0.680   | 1.017+0.008   |     —0.0442+0.0027
+0.720   | 1.017+0.009   |     —0.0465+0.0030
+0.760   | 1.02720.010   |     —0.0454+0.0036
+0.800   | 1.011%0.010   |     —0.0219+0.0048
+0.840   | 0.994%0.011   |     0.0090+0.0079
+0.880   | 0.970+0.014   |     0.0441+0.0147
+
+========== C(x) ==========
+c0 =  0.017000 +/- 0.006295
+c1 =  0.018000 +/- 0.014027
+c2 =  0.005000 +/- 0.006444
+Chi2 = 20.5814034029399
+NDF = 18
+Chi2/NDF = 1.1434113001633277
+
+========== ALPHA(x) ==========
+a0 = -0.070000 +/- 0.402734
+a1 =  2.189000 +/- 9.343040
+a2 = -24.667000 +/- 88.018599
+a3 =  145.291000 +/- 444.181162
+a4 = -497.237000 +/- 1323.879898
+a5 =  1013.129000 +/- 2402.364238
+a6 = -1208.393000 +/- 2606.633017
+a7 =  775.767000 +/- 1553.600688
+a8 = -205.872000 +/- 391.037942
+Chi2 = 11.629732498348154
+NDF = 12
+Chi2/NDF = 0.9691443748623462
+
+Correlation matrix C:
+[[1.         0.91854006 0.82049704]
+ [0.91854006 1.         0.96660742]
+ [0.82049704 0.96660742 1.        ]]
+
+Correlation matrix alpha:
+[[ 1.         -0.99795708  0.99179228 -0.98190334  0.96905853 -0.95408784
+   0.9377175  -0.92052078  0.90292518]
+ [-0.99795708  1.         -0.99788704  0.99176963 -0.98229447  0.97025629
+  -0.95639484  0.94132001 -0.92550407]
+ [ 0.99179228 -0.99788704  1.         -0.99796477  0.99224693 -0.98356305
+   0.97263813 -0.9601013   0.94645962]
+ [-0.98190334  0.99176963 -0.99796477  1.         -0.99813286  0.99297116
+  -0.98519869  0.97544338 -0.96423234]
+ [ 0.96905853 -0.98229447  0.99224693 -0.99813286  1.         -0.99833175
+   0.99375132 -0.98686732  0.97821173]
+ [-0.95408784  0.97025629 -0.98356305  0.99297116 -0.99833175  1.
+  -0.99852707  0.99448859 -0.98840843]
+ [ 0.9377175  -0.95639484  0.97263813 -0.98519869  0.99375132 -0.99852707
+   1.         -0.99870387  0.99514446]
+ [-0.92052078  0.94132001 -0.9601013   0.97544338 -0.98686732  0.99448859
+  -0.99870387  1.         -0.99885781]
+ [ 0.90292518 -0.92550407  0.94645962 -0.96423234  0.97821173 -0.98840843
+   0.99514446 -0.99885781  1.        ]]
+
+-->

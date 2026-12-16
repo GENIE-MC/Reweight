@@ -33,7 +33,6 @@ public:
   double GetNominalValue() const;
   double GetValue() const;
   std::string GetReweightMethod() const;
-  // GReWeightModel *GetCalculatorInstance    () const ;
 
   void copy(const GSystDial &dial);
   // Print the dial information

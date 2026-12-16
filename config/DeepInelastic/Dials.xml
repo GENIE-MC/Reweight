@@ -1,12 +1,70 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 
 <dials>
-   <dial name="BY-A">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
-   <dial name="BY-B">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
-   <dial name="BY-B">                               DeepInelastic/BY21StrucFunc.xml                  </dial>
+<!-- Shared BY00 and BY21 dialeters -->
+   <dial name="BY-A">                               DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-B">                               DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-CsU">                             DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv1U">                            DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv2U">                            DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv1D">                            DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv2D">                            DeepInelastic/BYStrucFunc.xml                  </dial>
 
+<!-- BY21 dialeters -->
+    <dial name="BY-CsS">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-PsA">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-PvA">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-CsA">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-CaLW-nu">                       DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-CaLW-nubar">                    DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-H0">                            DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-H1">                            DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-H2">                            DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-H3">                            DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-RQ2min">                        DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="EL-Mv">                            DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa1">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa2">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa3">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa4">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa5">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fa6">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb1">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb2">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb3">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb4">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb5">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fb6">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc1">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc2">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc3">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc4">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc5">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-fc6">                           DeepInelastic/BYStrucFunc.xml                   </dial>
+    <dial name="BY-Rshift">                        DeepInelastic/BYStrucFunc.xml                   </dial>
+
+<!-- QPMDISPXSec Dialeters -->
    <dial name="DIS-CC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
    <dial name="DIS-NC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
    <dial name="DIS-EM-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
+
+<!-- JGDISNuclearModel Dialeters, here we have to reweight them not one by one but using the covariance matrix -->
+   <dial name="JG-NuclModel-c0">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-c1">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-c2">              DeepInelastic/JGDISNuclearModel.xml     </dial>    
+   <dial name="JG-NuclModel-a0">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a1">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a2">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a3">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a4">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a5">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a6">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a7">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-a8">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-Da">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-Db">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-Dc">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-Dd">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-De">              DeepInelastic/JGDISNuclearModel.xml     </dial>
 
 </dials>

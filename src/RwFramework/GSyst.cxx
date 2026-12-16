@@ -108,7 +108,6 @@ GSystDial GSyst::GetDial(std::string dial) {
     LOG("GSyst", pERROR)
         << "Could not read PlusOneSigma or MinusOneSigma range for " << dial
         << ", check your config";
-    // ToDo, use some standard values in this case
     gAbortingInErr = true;
     exit(1);
   }
