@@ -22,6 +22,7 @@ public:
   void Reconfigure(void);
   double CalcWeight(const EventRecord &event);
   XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
+  void InitDial();
 
 private:
   XSecAlgorithmI *GetConfiguredDISModel(const std::string &process,

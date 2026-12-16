@@ -54,6 +54,8 @@ public:
   //! calculating it ourself?
   virtual void SetNWeightChecks(int);
 
+  virtual void InitDial(void) = 0;
+
   virtual XSecAlgorithmI *GetXSecAlgorithm(const genie::EventRecord &event) = 0;
 
   bool IsTweaked(const genie::EventRecord &event) { return false; };

@@ -47,9 +47,10 @@ public:
   void SetSystematic(GSystDial *syst) {
     if (syst)
       fCurrSyst = syst;
+    InitDial();
   };
   GSystDial *GetDial() { return fCurrSyst; };
-
+  virtual void InitDial(void) = 0;
   //!  set all nuisance parameters to default values
   virtual void Reset(void) = 0;
 

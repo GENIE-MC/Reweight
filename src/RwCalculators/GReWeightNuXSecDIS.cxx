@@ -154,7 +154,16 @@ void GReWeightNuXSecDIS::Reconfigure() {
           (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
   fXSecModelNC->Configure(*fXSecModelEMReg);
 }
-
+void GReWeightNuXSecDIS::InitDial(){
+  assert(fXSecModelCCReg->GetDouble(fCurrSyst->GetPath()) ==
+             fXSecModelEMReg->GetDouble(fCurrSyst->GetPath()) &&
+         fXSecModelCCReg->GetDouble(fCurrSyst->GetPath()) ==
+             fXSecModelNCReg->GetDouble(fCurrSyst->GetPath()) &&
+         (!fhandleCharm ||
+          fXSecModelCCReg->GetDouble(fCurrSyst->GetPath()) ==
+              fXSecModelCharmReg->GetDouble(fCurrSyst->GetPath())));
+  fCurrSyst->SetNominalValue(fXSecModelCCReg->GetDouble(fCurrSyst->GetPath()));
+}
 void GReWeightNuXSecDIS::Reset() {
   fXSecModelEMReg = new Registry(fXSecModelEMDef->GetConfig());
   fXSecModelCCReg = new Registry(fXSecModelCCDef->GetConfig());
@@ -165,4 +174,5 @@ void GReWeightNuXSecDIS::Reset() {
   fXSecModelEM->Configure(*fXSecModelEMReg);
   fXSecModelCC->Configure(*fXSecModelCCReg);
   fXSecModelCharm->Configure(*fXSecModelCharmReg);
+  InitDial();
 }
