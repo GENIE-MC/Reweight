@@ -40,7 +40,7 @@ void GReWeightModel::UseOldWeightFromFile(bool should_we) {
 //_______________________________________________________________________________________
 
 double GReWeightModel::CalcSimpleWeight(const genie::EventRecord &event) {
-  if (!IsTweaked(event))
+  if (!AppliesTo(event))
     return 1;
   Interaction *interaction = event.Summary();
   interaction->KinePtr()->UseSelectedKinematics();

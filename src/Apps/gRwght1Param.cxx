@@ -35,7 +35,7 @@ void PrintSyntax(log4cpp::Priority::PriorityLevel p = pFATAL);
 void GetEventRange(Long64_t nev_in_file, Long64_t &nfirst, Long64_t &nlast);
 
 std::string gOptInpFilename =
-    "test.root"; ///< name for input file (contains input event tree)
+    "../test.root"; ///< name for input file (contains input event tree)
 std::string
     gOptOutFilename; ///< name for output file (contains the output weight tree)
 Long64_t gOptNEvt1;  ///< range of events to process (1st input, if any)
@@ -57,7 +57,7 @@ int main(int argc, char **argv) {
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
 
-  rew::GSystDial dial = rew::GSyst::Instance()->GetDial("BY-A");
+  rew::GSystDial dial = rew::GSyst::Instance()->GetDial("DIS-CC-XSecScale");
   rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
   calc->SetSystematic(&dial);
   LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
@@ -75,13 +75,20 @@ int main(int argc, char **argv) {
     exit(1);
   }
   NtpMCEventRecord *mcrec = 0;
-  EventRecord &event = *(mcrec->event);
   tree->SetBranchAddress("gmcrec", &mcrec);
   tree->GetEntry(0);
+  EventRecord &event = *(mcrec->event);
+
   Long64_t nev_in_file = tree->GetEntries();
-  for (int i = 0; i < 10; i++) {
-    calc->GetDial()->SetCurrentSigma(RandomGen::Instance()->RndGen().Gaus());
-    calc->CalcWeight(event);
+  for (int i = 0; i < 4; i++) {
+    double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 0.1);
+    calc->GetDial()->SetCurrentSigma(currsyst);
+
+    calc->Reconfigure();
+
+    LOG("grwht", pNOTICE) << "Weight: " << calc->CalcWeight(event)
+                          << ", for sigma "
+                          << calc->GetDial()->GetCurrentSigma();
   }
   return 0;
 }
@@ -104,7 +111,10 @@ void GetCommandLineArgs(int argc, char **argv) {
         << "Unspecified random number seed - Using default";
     gOptRanSeed = -1;
   }
-
+  if (parser.OptionExists('f')) {
+    LOG("grwght1scan", pINFO) << "Reading event sample filename";
+    gOptInpFilename = parser.ArgAsString('f');
+  }
   // Get the splines file
   if (parser.OptionExists("cross-sections")) {
     LOG("grwght1scan", pINFO) << "Loading cross-section splines";

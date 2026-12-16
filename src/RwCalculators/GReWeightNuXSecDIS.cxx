@@ -64,10 +64,11 @@ void GReWeightNuXSecDIS::Initialize() {
   std::string key = "XSecModel@genie::EventGenerator/DIS-CC-CHARM";
   AlgId disId(global->GetAlg(key));
   if (disId.Name() == "genie::BYCharmXSec") {
+    Algorithm *disXSec = algf->AdoptAlgorithm(disId.Name(), disId.Config());
     fhandleCharm = true;
-    fXSecModelCharmDef = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
-    fXSecModelCharm = GetConfiguredDISModel("DIS-CC-CHARM", algf, global);
-    fXSecModelCharmReg = new Registry(fXSecModelEM->GetConfig());
+    fXSecModelCharm = dynamic_cast<XSecAlgorithmI *>(disXSec);
+    fXSecModelCharmDef = dynamic_cast<XSecAlgorithmI *>(disXSec);
+    fXSecModelCharmReg = new Registry(fXSecModelCharm->GetConfig());
   }
 }
 
@@ -129,16 +130,28 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 }
 
 void GReWeightNuXSecDIS::Reconfigure() {
-  fXSecModelCCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
-                                                 fCurrSyst->GetPlusOneSigma());
+  fXSecModelCCReg->Set(
+      fCurrSyst->GetPath(),
+      fCurrSyst->GetNominalValue() *
+          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
+  // #ifdef DEBUG_MESSAGES
+  LOG("GReWeightNuXSecDIS", pNOTICE)
+      << "Setting dial " << fCurrSyst->GetPath() << " to "
+      << fCurrSyst->GetNominalValue() *
+             (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma());
+  // #endif
   fXSecModelCC->Configure(*fXSecModelCCReg);
 
-  fXSecModelEMReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
-                                                 fCurrSyst->GetPlusOneSigma());
+  fXSecModelEMReg->Set(
+      fCurrSyst->GetPath(),
+      fCurrSyst->GetNominalValue() *
+          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
   fXSecModelEM->Configure(*fXSecModelEMReg);
 
-  fXSecModelNCReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetCurrentSigma() *
-                                                 fCurrSyst->GetPlusOneSigma());
+  fXSecModelNCReg->Set(
+      fCurrSyst->GetPath(),
+      fCurrSyst->GetNominalValue() *
+          (1 + fCurrSyst->GetCurrentSigma() * fCurrSyst->GetPlusOneSigma()));
   fXSecModelNC->Configure(*fXSecModelEMReg);
 }
 

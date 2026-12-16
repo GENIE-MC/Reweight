@@ -43,7 +43,7 @@ private:
   std::string fcalculator = "";
   std::string fMethod = "simple";
   double fCurrValue = 0.0;
-  double fnominalValue = 0.0;
+  double fnominalValue = 1.0;
   double fp1sigma = 0.0;
   double fn1sigma = 0.0;
 };

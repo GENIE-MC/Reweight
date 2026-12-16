@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+
+<Dials>
+ <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
+
+ <DIS-CC-XSecScale>
+    <PlusOneSigma  type="double">  0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </DIS-CC-XSecScale>
+
+ <DIS-NC-XSecScale>
+    <PlusOneSigma  type="double">  0.1 </PlusOneSigma>
+    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+ </DIS-NC-XSecScale>
+</Dials>
