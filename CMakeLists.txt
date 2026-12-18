@@ -22,6 +22,7 @@ set(CMAKE_INSTALL_PREFIX "$ENV{GENIE_REWEIGHT}" CACHE PATH
     "Installation directory" FORCE)
 
 option(DEBUG_MESSAGES "Enable debug messages" OFF)
+option(ENABLE_PROFESSOR "Enable compiling against professor2" ON)
 
 # ============================================================
 # PkgConfig + LOG4CPP + LibXml2
@@ -98,35 +99,60 @@ set_target_properties(GENIE::GENIE PROPERTIES
 )
 
 
+
+add_library(GENIE_REWEIGHT_DEPENDENCIES INTERFACE)
+
+target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+    INTERFACE
+        ROOT::Core
+        ROOT::RIO
+        ROOT::Tree
+        ROOT::Physics
+        ROOT::Hist
+        ROOT::EG
+        PkgConfig::LOG4CPP
+        LibXml2::LibXml2
+        GENIE::GENIE
+)
+
+
+
 # ============================================================
 # Professor2
 # ============================================================
 
-execute_process(
-    COMMAND ${GENIE_CONFIG_EXECUTABLE} --has-professor2
-    OUTPUT_VARIABLE GENIE_HAS_PROFESSOR
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-)
 
-message(STATUS "GENIE enable professor: ${GENIE_HAS_PROFESSOR}")
-set(ENABLE_PROFESSOR FALSE)
-if(GENIE_HAS_PROFESSOR STREQUAL "yes")
-    set(PROFESSOR_CONFIG
-        "${GENIE_INC_DIR}/ExternalLibs/professor/bin/prof2-config"
-    )
-    if(NOT EXISTS "${PROFESSOR_CONFIG}")
-        message(FATAL_ERROR
-            "Professor configuration script not found: ${PROFESSOR_CONFIG}"
-        )
-    endif()
+if(ENABLE_PROFESSOR)
+    find_program(PROFESSOR_CONFIG prof2-config REQUIRED)
+
     execute_process(
         COMMAND "${PROFESSOR_CONFIG}" --includedir
         OUTPUT_VARIABLE PROFESSOR_INCDIR
         OUTPUT_STRIP_TRAILING_WHITESPACE
-        RESULT_VARIABLE PROFESSOR_RESULT
     )
-    message(STATUS "Found Professor include: ${PROFESSOR_INCDIR}")
-    list(APPEND GENIE_ROOT_DICT_OPTIONS "-I${PROFESSOR_INCDIR}" )
+
+    execute_process(
+        COMMAND ${PROFESSOR_CONFIG} --libs
+        OUTPUT_VARIABLE PROFESSOR_LIBS
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+
+    separate_arguments(PROFESSOR_LIBS_LIST
+        NATIVE_COMMAND "${PROFESSOR_LIBS}"
+    )
+
+    add_library(PROFESSOR::PROFESSOR INTERFACE IMPORTED GLOBAL)
+
+    set_target_properties(PROFESSOR::PROFESSOR PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${PROFESSOR_INCDIR}"
+        INTERFACE_LINK_LIBRARIES "${PROFESSOR_LIBS_LIST}"
+    )
+    target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+        INTERFACE PROFESSOR::PROFESSOR
+    )
+    message(STATUS "Professor2 include directory: ${PROFESSOR_INCDIR}")
+    message(STATUS "Professor2 libraries: ${PROFESSOR_LIBS}")
+    list(APPEND GENIE_ROOT_DICT_OPTIONS "-I${PROFESSOR_INCDIR}")
 endif()
 
 
@@ -171,6 +197,9 @@ if(GENIE_HAS_LHAPDF STREQUAL "yes")
         INTERFACE_LINK_LIBRARIES "${LHAPDF_LIBS_LIST}"
     )
 
+    target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+        INTERFACE LHAPDF::LHAPDF
+    )
 
     message(STATUS "LHAPDF include directory: ${LHAPDF_INC}")
     message(STATUS "LHAPDF libraries: ${LHAPDF_LIBS}")
@@ -178,28 +207,55 @@ if(GENIE_HAS_LHAPDF STREQUAL "yes")
 endif()
 
 
+# ============================================================
+# Pythia8
+# ============================================================
 
 
-add_library(GENIE_REWEIGHT_DEPENDENCIES INTERFACE)
-
-target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
-    INTERFACE
-        ROOT::Core
-        ROOT::RIO
-        ROOT::Tree
-        ROOT::Physics
-        ROOT::Hist
-        ROOT::EG
-        PkgConfig::LOG4CPP
-        LibXml2::LibXml2
-        GENIE::GENIE
+execute_process(
+    COMMAND ${GENIE_CONFIG_EXECUTABLE} --has-pythia8
+    OUTPUT_VARIABLE GENIE_HAS_PYTHIA8
+    OUTPUT_STRIP_TRAILING_WHITESPACE
 )
+message(STATUS "GENIE enable Pythia8: ${GENIE_HAS_PYTHIA8}")
+set(LHAPDF_INC "")
+set(LHAPDF_LIBS "")
 
-if(GENIE_HAS_LHAPDF STREQUAL "yes")
-    target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
-        INTERFACE LHAPDF::LHAPDF
+
+if(GENIE_HAS_PYTHIA8 STREQUAL "yes")
+    find_program(PYTHIA8_CONFIG_EXECUTABLE pythia8-config REQUIRED)
+
+    execute_process(
+        COMMAND ${PYTHIA8_CONFIG_EXECUTABLE} --includedir
+        OUTPUT_VARIABLE PYTHIA8_INC
+        OUTPUT_STRIP_TRAILING_WHITESPACE
     )
+
+    execute_process(
+        COMMAND ${PYTHIA8_CONFIG_EXECUTABLE} --libs
+        OUTPUT_VARIABLE PYTHIA8_LIBS
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+    )
+
+    separate_arguments(PYTHIA8_LIBS_LIST
+        NATIVE_COMMAND "${PYTHIA8_LIBS}"
+    )
+
+    add_library(PYTHIA8::PYTHIA8 INTERFACE IMPORTED GLOBAL)
+
+    set_target_properties(PYTHIA8::PYTHIA8 PROPERTIES
+        INTERFACE_INCLUDE_DIRECTORIES "${PYTHIA8_INC}"
+        INTERFACE_LINK_LIBRARIES "${PYTHIA8_LIBS_LIST}"
+    )
+
+    target_link_libraries(GENIE_REWEIGHT_DEPENDENCIES
+        INTERFACE PYTHIA8::PYTHIA8
+    )
+    message(STATUS "pythia8 include directory: ${PYTHIA8_INC}")
+    message(STATUS "pythia8 libraries: ${PYTHIA8_LIBS}")
+    list(APPEND GENIE_ROOT_DICT_OPTIONS "-I${PYTHIA8_INC}")
 endif()
+
 
 target_compile_definitions(GENIE_REWEIGHT_DEPENDENCIES
     INTERFACE
