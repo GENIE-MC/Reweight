@@ -14,7 +14,7 @@ target_link_libraries(gRwght1Param
         RwFramework
         RwCalculators
         RwUtils
-        RwIO
+#        RwIO
 )
 
 target_include_directories(gRwght1Param

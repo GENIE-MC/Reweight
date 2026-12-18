@@ -4,91 +4,74 @@
 
  <!-- JG Nuclear Model parameters -->
  <JG-NuclModel-c0>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-c0>
 
  <JG-NuclModel-c1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-c1>
 
  <JG-NuclModel-c2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-c2>
 
  <JG-NuclModel-a0>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a0>
 
 
  <JG-NuclModel-a1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a1>
 
  <JG-NuclModel-a2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a2>
 
  <JG-NuclModel-a3>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a3>
 
  <JG-NuclModel-a4>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a4>
 
  <JG-NuclModel-a5>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a5>
 
  <JG-NuclModel-a6>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a6>
 
  <JG-NuclModel-a7>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a7>
 
  <JG-NuclModel-a8>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </JG-NuclModel-a8>
 
 
 
  <JG-NuclModel-Da>
-    <PlusOneSigma  type="double"> 0.01907452 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.01907452 </MinusOneSigma>
+    <OneSigma  type="double"> 0.01907452 </OneSigma>
  </JG-NuclModel-Da>
 
  <JG-NuclModel-Db>
-    <PlusOneSigma  type="double"> 0.67127220 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.67127220 </MinusOneSigma>
+    <OneSigma  type="double"> 0.67127220 </OneSigma>
  </JG-NuclModel-Db>
 
  <JG-NuclModel-Dc>
-    <PlusOneSigma  type="double"> 2.46628954 </PlusOneSigma>
-    <MinusOneSigma type="double"> 2.46628954 </MinusOneSigma>
+    <OneSigma  type="double"> 2.46628954 </OneSigma>
  </JG-NuclModel-Dc>
 
  <JG-NuclModel-Dd>
-    <PlusOneSigma  type="double"> 3.26922531 </PlusOneSigma>
-    <MinusOneSigma type="double"> 3.26922531 </MinusOneSigma>
+    <OneSigma  type="double"> 3.26922531 </OneSigma>
  </JG-NuclModel-Dd>
 
  <JG-NuclModel-De>
-    <PlusOneSigma  type="double"> 1.48386025 </PlusOneSigma>
-    <MinusOneSigma type="double"> 1.48386025 </MinusOneSigma>
+    <OneSigma  type="double"> 1.48386025 </OneSigma>
  </JG-NuclModel-De>
 
 </Dials>
@@ -152,29 +135,22 @@ Chi2 = 11.629732498348154
 NDF = 12
 Chi2/NDF = 0.9691443748623462
 
-Correlation matrix C:
-[[1.         0.91854006 0.82049704]
- [0.91854006 1.         0.96660742]
- [0.82049704 0.96660742 1.        ]]
+Covariance matrix C:
+[
+ [3.96310195e-05 8.11122597e-05 3.32833773e-05]
+ [8.11122597e-05 1.96762146e-04 8.73682521e-05]
+ [3.32833773e-05 8.73682521e-05 4.15207794e-05]
+ ]
 
-Correlation matrix alpha:
-[[ 1.         -0.99795708  0.99179228 -0.98190334  0.96905853 -0.95408784
-   0.9377175  -0.92052078  0.90292518]
- [-0.99795708  1.         -0.99788704  0.99176963 -0.98229447  0.97025629
-  -0.95639484  0.94132001 -0.92550407]
- [ 0.99179228 -0.99788704  1.         -0.99796477  0.99224693 -0.98356305
-   0.97263813 -0.9601013   0.94645962]
- [-0.98190334  0.99176963 -0.99796477  1.         -0.99813286  0.99297116
-  -0.98519869  0.97544338 -0.96423234]
- [ 0.96905853 -0.98229447  0.99224693 -0.99813286  1.         -0.99833175
-   0.99375132 -0.98686732  0.97821173]
- [-0.95408784  0.97025629 -0.98356305  0.99297116 -0.99833175  1.
-  -0.99852707  0.99448859 -0.98840843]
- [ 0.9377175  -0.95639484  0.97263813 -0.98519869  0.99375132 -0.99852707
-   1.         -0.99870387  0.99514446]
- [-0.92052078  0.94132001 -0.9601013   0.97544338 -0.98686732  0.99448859
-  -0.99870387  1.         -0.99885781]
- [ 0.90292518 -0.92550407  0.94645962 -0.96423234  0.97821173 -0.98840843
-   0.99514446 -0.99885781  1.        ]]
+Covariance matrix alpha:
+[[ 1.62194967e-01 -3.75507602e+00  3.51571663e+01 -1.75649759e+02   5.16674802e+02 -9.23093942e+02  9.84397717e+02 -5.75959159e+02   1.42196644e+02]
+ [-3.75507602e+00  8.72923875e+01 -8.20623635e+02  4.11584610e+03  -1.21500614e+04  2.17777751e+04 -2.32919206e+04  1.36635919e+04  -3.38131332e+03]
+ [ 3.51571663e+01 -8.20623635e+02  7.74727381e+03 -3.90166338e+04   1.15622619e+05 -2.07977096e+05  2.23154492e+05 -1.31289778e+05   3.25758265e+04]
+ [-1.75649759e+02  4.11584610e+03 -3.90166338e+04  1.97296905e+05  -5.86944554e+05  1.05958457e+06 -1.14068007e+06  6.73134126e+05  -1.67479143e+05]
+ [ 5.16674802e+02 -1.21500614e+04  1.15622619e+05 -5.86944554e+05   1.75265798e+06 -3.17513594e+06  3.42930567e+06 -2.02976968e+06   5.06407761e+05]
+ [-9.23093942e+02  2.17777751e+04 -2.07977096e+05  1.05958457e+06  -3.17513594e+06  5.77135393e+06 -6.25285831e+06  3.71174444e+06  -9.28526271e+05]
+ [ 9.84397717e+02 -2.32919206e+04  2.23154492e+05 -1.14068007e+06   3.42930567e+06 -6.25285831e+06  6.79453569e+06 -4.04441795e+06   1.01434320e+06]
+ [-5.75959159e+02  1.36635919e+04 -1.31289778e+05  6.73134126e+05  -2.02976968e+06  3.71174444e+06 -4.04441795e+06  2.41367510e+06  -6.06822917e+05]
+ [ 1.42196644e+02 -3.38131332e+03  3.25758265e+04 -1.67479143e+05   5.06407761e+05 -9.28526271e+05  1.01434320e+06 -6.06822917e+05   1.52910672e+05]]
 
 -->

@@ -98,15 +98,14 @@ GSystDial GSyst::GetDial(std::string dial) {
   LOG("GSyst", pNOTICE) << "Found calculator " << calculator;
 #endif
   std::string dialNode = "Dials/" + dial;
-  double plusOneSigma =
-      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/PlusOneSigma");
-  double minusOneSigma =
-      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/MinusOneSigma");
+  double OneSigma =
+      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/OneSigma");
+
   std::string method =
       genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
-  if (plusOneSigma == -999999 || minusOneSigma == -999999) {
+  if (OneSigma == -999999) {
     LOG("GSyst", pERROR)
-        << "Could not read PlusOneSigma or MinusOneSigma range for " << dial
+        << "Could not read OneSigma range for " << dial
         << ", check your config";
     gAbortingInErr = true;
     exit(1);
@@ -117,9 +116,7 @@ GSystDial GSyst::GetDial(std::string dial) {
     rval.SetPath(path + "/" + dial);
   }
   rval.SetCalculator(calculator);
-  rval.SetPlusOneSigma(plusOneSigma);
-  rval.SetMinusOneSigma(minusOneSigma);
-
+  rval.SetOneSigma(OneSigma);
   rval.SetReweightMethod(method);
 
   xmlFreeDoc(xmlDoc);

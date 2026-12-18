@@ -7,195 +7,157 @@
 
  <!-- Shared BY00 and BY21 dialers -->
  <BY-A>
-    <PlusOneSigma  type="double"> 0.25 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.25 </MinusOneSigma>
+    <OneSigma  type="double"> 0.25 </OneSigma>
  </BY-A>
 
  <BY-B>
-    <PlusOneSigma  type="double"> 0.25 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.25 </MinusOneSigma>
+    <OneSigma  type="double"> 0.25 </OneSigma>
  </BY-B>
 
  <BY-CsU>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-CsU>
 
  <BY-Cv1U>
-    <PlusOneSigma  type="double"> 0.3 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.3 </MinusOneSigma>
+    <OneSigma  type="double"> 0.3 </OneSigma>
  </BY-Cv1U>
 
  <BY-Cv2U>
-    <PlusOneSigma  type="double"> 0.3 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.3 </MinusOneSigma>
+    <OneSigma  type="double"> 0.3 </OneSigma>
  </BY-Cv2U>
 
  <BY-Cv1D>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-Cv1D>
 
  <BY-Cv2D>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-Cv2D>
 
  <!-- BY21 dialers -->
  <BY-CsS>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-CsS>
 
  <BY-PsA>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-PsA>
 
  <BY-PvA>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-PvA>
 
  <BY-CsA>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-CsA>
 
  <BY-CaLW-nu>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-CaLW-nu>
 
  <BY-CaLW-nubar>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-CaLW-nubar>
 
  <BY-H0>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-H0>
 
  <BY-H1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-H1>
 
  <BY-H2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-H2>
 
  <BY-H3>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-H3>
 
  <BY-RQ2min>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-RQ2min>
 
  <EL-Mv>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </EL-Mv>
 
  <BY-fa1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa1>
 
  <BY-fa2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa2>
 
  <BY-fa3>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa3>
 
  <BY-fa4>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa4>
 
  <BY-fa5>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa5>
 
  <BY-fa6>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fa6>
 
  <BY-fb1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb1>
 
  <BY-fb2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb2>
 
  <BY-fb3>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb3>
 
  <BY-fb4>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb4>
 
  <BY-fb5>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb5>
 
  <BY-fb6>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fb6>
 
  <BY-fc1>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc1>
 
  <BY-fc2>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc2>
 
  <BY-fc3>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc3>
 
  <BY-fc4>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc4>
 
  <BY-fc5>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc5>
 
  <BY-fc6>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-fc6>
 
  <BY-Rshift>
-    <PlusOneSigma  type="double"> 0.1 </PlusOneSigma>
-    <MinusOneSigma type="double"> 0.1 </MinusOneSigma>
+    <OneSigma  type="double"> 0.1 </OneSigma>
  </BY-Rshift>
 
 </Dials>
-</Dials>
+
