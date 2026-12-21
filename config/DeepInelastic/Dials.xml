@@ -2,19 +2,19 @@
 
 <dials>
 <!-- Shared BY00 and BY21 dialeters -->
-   <BY-A>                         DeepInelastic/BYStrucFunc.xml           </BY-A>
-   <BY-B>                         DeepInelastic/BYStrucFunc.xml           </BY-B>
-   <BY-Cv1U>                      DeepInelastic/BYStrucFunc.xml           </BY-Cv1U>
-   <BY-Cv2U>                      DeepInelastic/BYStrucFunc.xml           </BY-Cv2U>
+   <dial name="BY-A">                               DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-B">                               DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv1U">                            DeepInelastic/BYStrucFunc.xml                  </dial>
+   <dial name="BY-Cv2U">                            DeepInelastic/BYStrucFunc.xml                  </dial>
 
 <!-- QPMDISPXSec Dialeters -->
-   <DIS-CC-XSecScale>             DeepInelastic/QPMDISPXSec.xml           </DIS-CC-XSecScale>
-   <DIS-NC-XSecScale>             DeepInelastic/QPMDISPXSec.xml           </DIS-NC-XSecScale>
+   <dial name="DIS-CC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
+   <dial name="DIS-NC-XSecScale">                   DeepInelastic/QPMDISPXSec.xml                  </dial>
 
 <!-- JGDISNuclearModel Dialeters, here we have to reweight them not one by one but using the covariance matrix -->
-   <JG-NuclModel-c0>              DeepInelastic/JGDISNuclearModel.xml     </JG-NuclModel-c0>
-   <JG-NuclModel-c1>              DeepInelastic/JGDISNuclearModel.xml     </JG-NuclModel-c1>
-   <JG-NuclModel-c2>              DeepInelastic/JGDISNuclearModel.xml     </JG-NuclModel-c2>    
+   <dial name="JG-NuclModel-c0">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-c1">              DeepInelastic/JGDISNuclearModel.xml     </dial>
+   <dial name="JG-NuclModel-c2">              DeepInelastic/JGDISNuclearModel.xml     </dial>    
 
 
 </dials>

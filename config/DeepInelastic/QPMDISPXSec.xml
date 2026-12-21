@@ -6,8 +6,8 @@
 
  <DIS-CC-XSecScale>
     <DIS-CC-XSecScale  type="double">  0.01 </DIS-CC-XSecScale>
-    <DIS-NC-XSecScale  type="double">  0.  </DIS-NC-XSecScale> 
-    <DIS-EM-XSecScale  type="double">  0.  </DIS-EM-XSecScale>
+    <DIS-NC-XSecScale  type="double">  0.   </DIS-NC-XSecScale> 
+    <DIS-EM-XSecScale  type="double">  0.   </DIS-EM-XSecScale>
  </DIS-CC-XSecScale>
 
  <DIS-NC-XSecScale>

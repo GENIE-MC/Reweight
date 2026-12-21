@@ -61,7 +61,7 @@ bool rew::rwutils::LoadDialsOverview(std::filesystem::path filename) {
   }
 
   std::map<std::string, std::string> dialMap = genie::utils::xml::GetMap<
-        std::map<std::string, std::string>> (doc, "dials",[](const string &s) { return s;});
+        std::map<std::string, std::string>> (doc, "dials","dial", "name",[](const string &s) { return s;});
 
   xmlFreeDoc(doc);
   xmlCleanupParser();

@@ -43,11 +43,12 @@ void GSystDial::SetOneSigma(double p) { fsigma = p > 0 ? p : -p; }
 void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
 void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
 void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
+void GSystDial::SetMainDial(std::string MainDial) { fMainDial = MainDial; }
 void GSystDial::SetCovariance( std::unordered_map<std::string, double> cov) {covariance = cov;}
 std::string GSystDial::GetPath() const { return fpath; }
 
 std::string GSystDial::GetCalculator() const { return fcalculator; }
-
+std::string GSystDial::GetMainDial() const { return fMainDial; }
 double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 
 double GSystDial::GetOneSigma() const { return fsigma; }

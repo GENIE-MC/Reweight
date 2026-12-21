@@ -93,14 +93,13 @@ GSystDial GSyst::GetDial(std::string dial) {
   LOG("GSyst", pNOTICE) << "Found path " << path;
 #endif
 
-  std::string calculator =
-      genie::utils::xml::GetString(xmlDoc, "Dials/calculator");
+  rval.SetCalculator(
+      genie::utils::xml::GetString(xmlDoc, "Dials/calculator"));
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Found calculator " << calculator;
+  LOG("GSyst", pNOTICE) << "Found calculator " << rval.GetCalculator();
 #endif
   std::string dialNode = "Dials/" + dial;
-  double OneSigma =
-      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/" + dial);
+  rval.SetMainDial(genie::utils::xml::GetString(xmlDoc,dialNode + "/Dial" ));
 #ifdef DEBUG_MESSAGES
   LOG("GSyst", pNOTICE) << "Loading map ";
 #endif
@@ -108,24 +107,15 @@ GSystDial GSyst::GetDial(std::string dial) {
         std::unordered_map<std::string, double> >(
             xmlDoc,
             dialNode,
+            "cov",
+            "name",
             [](const string &s) { return std::stod(s); }));
   std::string method =
       genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
-  if (OneSigma < 0) {
-    LOG("GSyst", pERROR)
-        << "Could not read OneSigma range for " << dial
-        << ", check your config";
-    gAbortingInErr = true;
-    exit(1);
-  }
-  if (path == "") {
-    rval.SetPath(dial);
-  } else {
-    rval.SetPath(path + "/" + dial);
-  }
-  rval.SetCalculator(calculator);
-  rval.SetOneSigma(TMath::Sqrt(OneSigma));
-  rval.SetReweightMethod(method);
+
+  rval.SetPath(path);
+  if (method != "")
+    rval.SetReweightMethod(method);
 
   xmlFreeDoc(xmlDoc);
 

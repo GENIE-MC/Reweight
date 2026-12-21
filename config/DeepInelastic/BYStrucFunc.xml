@@ -8,7 +8,7 @@
  <!-- Shared BY00 and BY21 dials -->
  <BY-A>
     <BY-A  type="double"> 0.25 </BY-A>
-    <BY-B  type="double"> 0.   </BY-B>    
+    <BY-B  type="double"> 0.   </BY-B>
  </BY-A>
 
  <BY-B>

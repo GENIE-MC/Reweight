@@ -31,7 +31,7 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
   Interaction *interaction = event.Summary();
   if (interaction->ProcInfo().IsWeakCC() || interaction->ProcInfo().IsWeakNC() || interaction->ProcInfo().IsEM())
     return fXSecModel;
-  else if (interaction->ExclTag().IsCharmEvent())
+  else if (interaction->ExclTag().IsCharmEvent() && fhandleCharm)
     return fXSecModelCharm;
   else if (AppliesTo(event)) {
     LOG("GReWeightNuXSecDIS", pFATAL)
@@ -76,7 +76,7 @@ void GReWeightNuXSecDIS::CheckConfiguration(){
   RgAlg disAlgIdEM =  AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-EM");
   AlgId disIdEM(disAlgIdEM);
   if (!(disIdCC.Config() == disIdNC.Config() && disIdCC.Config() == disIdEM.Config())){
-    LOG("GReWeightNuXSecDIS", pNOTICE ) << "Tuning configuration can not be handles, DIS-CC, DIS-NC and DIS-EM have to use the same configuration.";
+    LOG("GReWeightNuXSecDIS", pNOTICE ) << "Tuning configuration can not be handled, DIS-CC, DIS-NC and DIS-EM have to use the same configuration.";
     gAbortingInErr=true;
     exit(1);
   }
@@ -154,9 +154,10 @@ void GReWeightNuXSecDIS::InitDial(){
 }
 void GReWeightNuXSecDIS::Reset() {
   fXSecModelReg = new Registry(fXSecModelDef->GetConfig());
-  fXSecModelCharmReg = new Registry(fXSecModelCharmDef->GetConfig());
-
   fXSecModel->Configure(*fXSecModelReg);
-  fXSecModelCharm->Configure(*fXSecModelCharmReg);
+  if (fhandleCharm){
+    fXSecModelCharmReg = new Registry(fXSecModelCharmDef->GetConfig());
+    fXSecModelCharm->Configure(*fXSecModelCharmReg);
+  }
   InitDial();
 }

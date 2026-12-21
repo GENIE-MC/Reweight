@@ -22,9 +22,11 @@ public:
   void SetCurrentSigma(double value);
   void SetNominalValue(double value);
   void SetCovariance( std::unordered_map<std::string, double> cov);
+  void SetMainDial(std::string name);
 
   std::string GetPath() const;
   std::string GetCalculator() const;
+  std::string GetMainDial() const;
   double GetOneSigma() const;
   double GetCurrentSigma() const;
   double GetNominalValue() const;
@@ -36,6 +38,7 @@ public:
   void Print() const;
 
 private:
+  std::string fMainDial;
   std::string fpath = "";
   std::string fcalculator = "";
   std::string fMethod = "simple";
