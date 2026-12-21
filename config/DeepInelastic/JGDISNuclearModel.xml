@@ -4,80 +4,28 @@
 
  <!-- JG Nuclear Model parameters -->
  <JG-NuclModel-c0>
-    <OneSigma  type="double"> 0.1 </OneSigma>
+    <JG-NuclModel-c0  type="double"> 3.96310195e-05 </JG-NuclModel-c0>
+    <JG-NuclModel-c1  type="double"> 8.11122597e-05 </JG-NuclModel-c1>  
+    <JG-NuclModel-c2  type="double"> 3.32833773e-05 </JG-NuclModel-c2>
  </JG-NuclModel-c0>
 
  <JG-NuclModel-c1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
+    <JG-NuclModel-c0  type="double"> 8.11122597e-05 </JG-NuclModel-c0>
+    <JG-NuclModel-c1  type="double"> 1.96762146e-04 </JG-NuclModel-c1>  
+    <JG-NuclModel-c2  type="double"> 8.73682521e-05 </JG-NuclModel-c2>
  </JG-NuclModel-c1>
 
  <JG-NuclModel-c2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
+    <JG-NuclModel-c0  type="double"> 3.32833773e-05 </JG-NuclModel-c0>
+    <JG-NuclModel-c1  type="double"> 8.73682521e-05 </JG-NuclModel-c1>  
+    <JG-NuclModel-c2  type="double"> 4.15207794e-05 </JG-NuclModel-c2>
  </JG-NuclModel-c2>
 
- <JG-NuclModel-a0>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a0>
-
-
- <JG-NuclModel-a1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a1>
-
- <JG-NuclModel-a2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a2>
-
- <JG-NuclModel-a3>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a3>
-
- <JG-NuclModel-a4>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a4>
-
- <JG-NuclModel-a5>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a5>
-
- <JG-NuclModel-a6>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a6>
-
- <JG-NuclModel-a7>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a7>
-
- <JG-NuclModel-a8>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </JG-NuclModel-a8>
-
-
-
- <JG-NuclModel-Da>
-    <OneSigma  type="double"> 0.01907452 </OneSigma>
- </JG-NuclModel-Da>
-
- <JG-NuclModel-Db>
-    <OneSigma  type="double"> 0.67127220 </OneSigma>
- </JG-NuclModel-Db>
-
- <JG-NuclModel-Dc>
-    <OneSigma  type="double"> 2.46628954 </OneSigma>
- </JG-NuclModel-Dc>
-
- <JG-NuclModel-Dd>
-    <OneSigma  type="double"> 3.26922531 </OneSigma>
- </JG-NuclModel-Dd>
-
- <JG-NuclModel-De>
-    <OneSigma  type="double"> 1.48386025 </OneSigma>
- </JG-NuclModel-De>
 
 </Dials>
 
 <!--
-Errors extracted by refitting the chosen function to Table IX in journals.aps.org/prd/pdf/10.1103/PhysRevD.49.4348 
+Errors extracted by using Table IX in journals.aps.org/prd/pdf/10.1103/PhysRevD.49.4348 
 Coarse bins
 x     | C(x)*deltaC(x)  | a(x) + deltaa(x)
 0.130 | 0.997+0.009     | 0.01082+0.0034

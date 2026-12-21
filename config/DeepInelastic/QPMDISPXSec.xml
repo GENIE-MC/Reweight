@@ -5,10 +5,20 @@
  <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
 
  <DIS-CC-XSecScale>
-    <OneSigma  type="double">  0.1 </OneSigma>
+    <DIS-CC-XSecScale  type="double">  0.01 </DIS-CC-XSecScale>
+    <DIS-NC-XSecScale  type="double">  0.  </DIS-NC-XSecScale> 
+    <DIS-EM-XSecScale  type="double">  0.  </DIS-EM-XSecScale>
  </DIS-CC-XSecScale>
 
  <DIS-NC-XSecScale>
-    <OneSigma  type="double">  0.1 </OneSigma>
+    <DIS-CC-XSecScale  type="double">  0.  </DIS-CC-XSecScale>
+    <DIS-NC-XSecScale  type="double">  0.01 </DIS-NC-XSecScale> 
+    <DIS-EM-XSecScale  type="double">  0.  </DIS-EM-XSecScale>
  </DIS-NC-XSecScale>
+
+  <DIS-EM-XSecScale>
+    <DIS-CC-XSecScale  type="double">  0.  </DIS-CC-XSecScale>
+    <DIS-NC-XSecScale  type="double">  0.  </DIS-NC-XSecScale> 
+    <DIS-EM-XSecScale  type="double">  0.01 </DIS-EM-XSecScale>
+ </DIS-EM-XSecScale>
 </Dials>

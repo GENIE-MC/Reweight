@@ -43,7 +43,7 @@ void GSystDial::SetOneSigma(double p) { fsigma = p > 0 ? p : -p; }
 void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
 void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
 void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
-
+void GSystDial::SetCovariance( std::unordered_map<std::string, double> cov) {covariance = cov;}
 std::string GSystDial::GetPath() const { return fpath; }
 
 std::string GSystDial::GetCalculator() const { return fcalculator; }
@@ -52,8 +52,9 @@ double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 
 double GSystDial::GetOneSigma() const { return fsigma; }
 
-
 double GSystDial::GetNominalValue() const { return fnominalValue; }
+
+std::unordered_map<std::string, double>  GSystDial::GetCovariance() const {return covariance;}
 
 double GSystDial::GetValue() const {
    double sigma = fCurrValue * fsigma;
@@ -67,17 +68,21 @@ double GSystDial::GetValue() const {
 std::string GSystDial::GetReweightMethod() const { return fMethod; }
 
 void GSystDial::Print() const {
-  LOG("GReweigthDial", pNOTICE)
-      << "GReweigthDial:\n"
-         "  Path          : "
-      << fpath
-      << "\n"
-         "  Calculator    : "
-      << fcalculator
-      << "\n"
-         "  Nominal value : "
-      << fnominalValue << " pm " << fsigma
-      << "\n"
-         "  Method        : "
-      << fMethod;
+   std::string msg = "Covariance: \n";
+   for (std::pair<std::string, double> kv : covariance){
+      msg += "  Parameter: " + kv.first + ", cov : " + kv.second + "\n";
+   }
+   LOG("GReweigthDial", pNOTICE)
+       << "GReweigthDial:\n"
+          "  Path          : "
+       << fpath
+       << "\n"
+          "  Calculator    : "
+       << fcalculator
+       << "\n"
+          "  Nominal value : "
+       << fnominalValue << " pm " << fsigma
+       << "\n"
+          "  Method        : "
+       << fMethod << "\n" << msg;
 }

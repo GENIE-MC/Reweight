@@ -4,6 +4,7 @@
 #include <Framework/Utils/StringUtils.h>
 #include <Framework/Utils/XmlParserUtils.h>
 #include <iomanip>
+#include <TMath.h>
 
 namespace genie {
 namespace rew {
@@ -99,11 +100,18 @@ GSystDial GSyst::GetDial(std::string dial) {
 #endif
   std::string dialNode = "Dials/" + dial;
   double OneSigma =
-      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/OneSigma");
-
+      genie::utils::xml::GetDouble(xmlDoc, dialNode + "/" + dial);
+#ifdef DEBUG_MESSAGES
+  LOG("GSyst", pNOTICE) << "Loading map ";
+#endif
+  rval.SetCovariance(genie::utils::xml::GetMap<
+        std::unordered_map<std::string, double> >(
+            xmlDoc,
+            dialNode,
+            [](const string &s) { return std::stod(s); }));
   std::string method =
       genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
-  if (OneSigma == -999999) {
+  if (OneSigma < 0) {
     LOG("GSyst", pERROR)
         << "Could not read OneSigma range for " << dial
         << ", check your config";
@@ -116,7 +124,7 @@ GSystDial GSyst::GetDial(std::string dial) {
     rval.SetPath(path + "/" + dial);
   }
   rval.SetCalculator(calculator);
-  rval.SetOneSigma(OneSigma);
+  rval.SetOneSigma(TMath::Sqrt(OneSigma));
   rval.SetReweightMethod(method);
 
   xmlFreeDoc(xmlDoc);
@@ -129,10 +137,16 @@ GReWeightModel *GSyst::GetCalculator(GSystDial *dial) {
 }
 
 GReWeightModel *GSyst::GetCalculator(std::string dial) {
-  AlgId id(dial, "Default");
+    std::vector<std::string> calc =
+        (dial.find("/") != std::string::npos)
+            ? genie::utils::str::Split(dial, "/")
+            : std::vector<std::string>{dial};
+  std::string calculator = calc[0];
+  std::string config = 1 < calc.size() ? calc[1] : "Default";
+  AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {
-    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << dial;
+    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator << "/" << config;
     exit(1);
   }
   return dynamic_cast<GReWeightModel *>(algdef);

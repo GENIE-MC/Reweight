@@ -1,7 +1,6 @@
 
 #include "RwUtils/InitReweight.hxx"
 #include "RwFramework/GSyst.hxx"
-#include "RwUtils/GRwXmlHelp.hxx"
 #include <Framework/Algorithm/AlgConfigPool.h>
 #include <Framework/Messenger/Messenger.h>
 #include <Framework/Utils/AppInit.h>
@@ -61,10 +60,8 @@ bool rew::rwutils::LoadDialsOverview(std::filesystem::path filename) {
     return false;
   }
 
-  std::map<std::string, std::string> dialMap;
-  rew::rwutils::ReadMap(
-      root, "dial", "name", dialMap, [](const std::string &s) { return s; },
-      [](const std::string &s) { return s; });
+  std::map<std::string, std::string> dialMap = genie::utils::xml::GetMap<
+        std::map<std::string, std::string>> (doc, "dials",[](const string &s) { return s;});
 
   xmlFreeDoc(doc);
   xmlCleanupParser();

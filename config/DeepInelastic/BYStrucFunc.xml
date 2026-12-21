@@ -5,159 +5,25 @@
  <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
  <path type="string"> SFAlg </path>
 
- <!-- Shared BY00 and BY21 dialers -->
+ <!-- Shared BY00 and BY21 dials -->
  <BY-A>
-    <OneSigma  type="double"> 0.25 </OneSigma>
+    <BY-A  type="double"> 0.25 </BY-A>
+    <BY-B  type="double"> 0.   </BY-B>    
  </BY-A>
 
  <BY-B>
-    <OneSigma  type="double"> 0.25 </OneSigma>
+    <BY-B  type="double"> 0.25 </BY-B>
  </BY-B>
 
- <BY-CsU>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-CsU>
-
  <BY-Cv1U>
-    <OneSigma  type="double"> 0.3 </OneSigma>
+    <BY-Cv1U  type="double"> 0.3 </BY-Cv1U>
  </BY-Cv1U>
 
  <BY-Cv2U>
-    <OneSigma  type="double"> 0.3 </OneSigma>
+    <BY-Cv2U  type="double"> 0.3 </BY-Cv2U>
  </BY-Cv2U>
 
- <BY-Cv1D>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-Cv1D>
-
- <BY-Cv2D>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-Cv2D>
-
- <!-- BY21 dialers -->
- <BY-CsS>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-CsS>
-
- <BY-PsA>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-PsA>
-
- <BY-PvA>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-PvA>
-
- <BY-CsA>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-CsA>
-
- <BY-CaLW-nu>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-CaLW-nu>
-
- <BY-CaLW-nubar>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-CaLW-nubar>
-
- <BY-H0>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-H0>
-
- <BY-H1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-H1>
-
- <BY-H2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-H2>
-
- <BY-H3>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-H3>
-
- <BY-RQ2min>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-RQ2min>
-
- <EL-Mv>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </EL-Mv>
-
- <BY-fa1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa1>
-
- <BY-fa2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa2>
-
- <BY-fa3>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa3>
-
- <BY-fa4>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa4>
-
- <BY-fa5>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa5>
-
- <BY-fa6>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fa6>
-
- <BY-fb1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb1>
-
- <BY-fb2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb2>
-
- <BY-fb3>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb3>
-
- <BY-fb4>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb4>
-
- <BY-fb5>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb5>
-
- <BY-fb6>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fb6>
-
- <BY-fc1>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc1>
-
- <BY-fc2>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc2>
-
- <BY-fc3>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc3>
-
- <BY-fc4>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc4>
-
- <BY-fc5>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc5>
-
- <BY-fc6>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-fc6>
-
- <BY-Rshift>
-    <OneSigma  type="double"> 0.1 </OneSigma>
- </BY-Rshift>
+ <!-- BY21 dials -->
 
 </Dials>
 
