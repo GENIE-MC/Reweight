@@ -77,9 +77,7 @@ GSystDial GSyst::GetDial(std::string dial) {
     exit(1);
   }
   std::string xmlFile = RW + "/config/" + GetLocation(dial);
-#ifdef DEBUG_MESSAGES
-  SLOG("GSyst", pNOTICE) << "Opening File " << xmlFile;
-#endif
+  SLOG("GSyst", pINFO) << "Opening File " << xmlFile;
   xmlDocPtr xmlDoc = xmlParseFile(xmlFile.c_str());
   if (!xmlDoc) {
     SLOG("GSyst", pERROR) << "Could not load XML file: " << xmlFile;
@@ -139,7 +137,7 @@ GReWeightModel *GSyst::GetCalculator(std::string dial) {
                                       : std::vector<std::string>{dial};
   std::string calculator = calc[0];
   std::string config = 1 < calc.size() ? calc[1] : "Default";
-  SLOG("GSyst", pNOTICE) << "Loaing calculator " << calculator << "/" << config;
+  SLOG("GSyst", pINFO) << "Loaing calculator " << calculator << "/" << config;
   AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {

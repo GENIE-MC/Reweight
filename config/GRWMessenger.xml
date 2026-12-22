@@ -2,6 +2,10 @@
 
 <messenger_config>
   <priority msgstream="grwght1scan">              NOTICE </priority>
+  <priority msgstream="grwht">                    NOTICE </priority>
   <priority msgstream="GSyst">                    NOTICE </priority>
   <priority msgstream="InitReweight">             NOTICE </priority>
+  <priority msgstream="GReWeightNuXSecDIS">       NOTICE </priority>
+  <priority msgstream="ReW">                      NOTICE </priority>
+  <priority msgstream="GReweigthDial">            FATAL  </priority>
 </messenger_config>

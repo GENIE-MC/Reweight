@@ -14,14 +14,14 @@ void rew::rwutils::InitGenieReweight(int argc, char **argv) {
   RunOpt::Instance()->ReadFromCommandLine(argc, argv);
   std::string RW = std::getenv("GENIE_REWEIGHT");
   if (!std::getenv("GENIE_REWEIGHT")) {
-    LOG("InitReweight", pFATAL)
+    SLOG("InitReweight", pFATAL)
         << "Environment variable GENIE_REWEIGHT not defined";
     exit(1);
   }
   utils::app_init::MesgThresholds(RW + "/config/GRWMessenger.xml");
   utils::app_init::MesgThresholds(RunOpt::Instance()->MesgThresholdFiles());
   if (!RunOpt::Instance()->Tune()) {
-    LOG("InitReweight", pFATAL) << " No TuneId in RunOption";
+    SLOG("InitReweight", pFATAL) << " No TuneId in RunOption";
     exit(-1);
   }
   RunOpt::Instance()->BuildTune();
@@ -36,7 +36,7 @@ bool rew::rwutils::LoadDialsOverview() {
     if (entry.is_directory() &&
         !rew::rwutils::LoadDialsOverview(
             std::filesystem::path(entry.path().string()) / "Dials.xml")) {
-      LOG("InitReweight", pFATAL) << "Could not parse xml files.";
+      SLOG("InitReweight", pFATAL) << "Could not parse xml files.";
     }
   }
   return true;
@@ -45,17 +45,17 @@ bool rew::rwutils::LoadDialsOverview() {
 bool rew::rwutils::LoadDialsOverview(std::filesystem::path filename) {
   xmlDocPtr doc = xmlReadFile(filename.c_str(), nullptr, 0);
   if (!doc) {
-    LOG("InitReweight", pERROR) << "Could not parse XML file: " << filename;
+    SLOG("InitReweight", pERROR) << "Could not parse XML file: " << filename;
     return false;
   }
   xmlNodePtr root = xmlDocGetRootElement(doc);
   if (!root) {
-    LOG("InitReweight", pERROR) << "XML document has no root element";
+    SLOG("InitReweight", pERROR) << "XML document has no root element";
     xmlFreeDoc(doc);
     return false;
   }
   if (xmlStrcmp(root->name, BAD_CAST "dials") != 0) {
-    LOG("InitReweight", pERROR) << "Invalid root element: " << root->name;
+    SLOG("InitReweight", pERROR) << "Invalid root element: " << root->name;
     xmlFreeDoc(doc);
     return false;
   }
