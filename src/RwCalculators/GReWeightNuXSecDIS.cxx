@@ -10,7 +10,7 @@ using namespace genie;
 using namespace rew;
 
 GReWeightNuXSecDIS::GReWeightNuXSecDIS()
-    : GReWeightModel("genie::rew::GReWeightNuXSecDIS") {
+    : GReWeightModel("genie::rew::GReWeightNuXSecDIS", "Default") {
   Initialize();
 }
 //____________________________________________________________________________
@@ -44,6 +44,9 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
 }
 
 void GReWeightNuXSecDIS::Initialize() {
+  GetParam("IncludeBYCharm", IncludeBYCharm);
+
+
   AlgConfigPool *pool = AlgConfigPool::Instance();
   Registry *global = pool->GlobalParameterList();
   AlgFactory *algf = AlgFactory::Instance();
@@ -56,7 +59,7 @@ void GReWeightNuXSecDIS::Initialize() {
 #endif
   std::string key = "XSecModel@genie::EventGenerator/DIS-CC-CHARM";
   AlgId disId(global->GetAlg(key));
-  if (disId.Name() == "genie::BYCharmXSec") {
+  if (disId.Name() == "genie::BYCharmXSec" && IncludeBYCharm) {
     Algorithm *disXSec = algf->AdoptAlgorithm(disId.Name(), disId.Config());
     disXSec->AdoptSubstructure();
     fhandleCharm = true;

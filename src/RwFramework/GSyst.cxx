@@ -130,6 +130,8 @@ GReWeightModel *GSyst::GetCalculator(std::string dial) {
                                       : std::vector<std::string>{dial};
   std::string calculator = calc[0];
   std::string config = 1 < calc.size() ? calc[1] : "Default";
+  SLOG("GSyst", pNOTICE) << "Loaing calculator " << calculator
+                          << "/" << config;
   AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {
