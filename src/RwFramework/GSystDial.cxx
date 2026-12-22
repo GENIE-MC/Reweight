@@ -15,7 +15,7 @@
 #include "RwFramework/GSyst.hxx"
 #include <Framework/Algorithm/AlgConfigPool.h>
 #include <Framework/Messenger/Messenger.h>
-
+#include <TMath.h>
 using namespace genie;
 using namespace genie::rew;
 
@@ -44,46 +44,45 @@ void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
 void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
 void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
 void GSystDial::SetMainDial(std::string MainDial) { fMainDial = MainDial; }
-void GSystDial::SetCovariance( std::unordered_map<std::string, double> cov) {covariance = cov;}
+void GSystDial::SetCovariance(std::unordered_map<std::string, double> cov) {
+  covariance = cov;
+}
+void GSystDial::SetVariance(double p) { SetOneSigma(TMath::Sqrt(p)); };
 std::string GSystDial::GetPath() const { return fpath; }
-
+std::string GSystDial::GetDialLocation() const {
+  return fpath.size() == 0 ? fMainDial : fpath + "/" + fMainDial;
+}
 std::string GSystDial::GetCalculator() const { return fcalculator; }
 std::string GSystDial::GetMainDial() const { return fMainDial; }
 double GSystDial::GetCurrentSigma() const { return fCurrValue; }
-
 double GSystDial::GetOneSigma() const { return fsigma; }
-
 double GSystDial::GetNominalValue() const { return fnominalValue; }
 
-std::unordered_map<std::string, double>  GSystDial::GetCovariance() const {return covariance;}
-
-double GSystDial::GetValue() const {
-   double sigma = fCurrValue * fsigma;
-#ifdef DEBUG_MESSAGES
-   LOG("GsystDial", pDEBUG) << "Getting current value " << fnominalValue << " * " << (1 + sigma) << " for current sigma " << fCurrValue << ": " << sigma;
-#endif
-   return fnominalValue * (1 + sigma);
-   
+std::unordered_map<std::string, double> GSystDial::GetCovariance() const {
+  return covariance;
 }
 
 std::string GSystDial::GetReweightMethod() const { return fMethod; }
 
 void GSystDial::Print() const {
-   std::string msg = "Covariance: \n";
-   for (std::pair<std::string, double> kv : covariance){
-      msg += "  Parameter: " + kv.first + ", cov : " + kv.second + "\n";
-   }
-   LOG("GReweigthDial", pNOTICE)
-       << "GReweigthDial:\n"
-          "  Path          : "
-       << fpath
-       << "\n"
-          "  Calculator    : "
-       << fcalculator
-       << "\n"
-          "  Nominal value : "
-       << fnominalValue << " pm " << fsigma
-       << "\n"
-          "  Method        : "
-       << fMethod << "\n" << msg;
+  std::string msg = "Covariance: \n";
+  for (std::pair<std::string, double> kv : covariance) {
+    msg += "  Parameter: " + kv.first + ", cov : " + kv.second + "\n";
+  }
+  LOG("GReweigthDial", pNOTICE) << "GReweigthDial:\n"
+                                   "  Path          : "
+                                << fpath
+                                << "\n"
+                                   "  Dial          : "
+                                << fMainDial
+                                << "\n"
+                                   "  Calculator    : "
+                                << fcalculator
+                                << "\n"
+                                   "  Nominal value : "
+                                << fnominalValue << " pm " << fsigma
+                                << "\n"
+                                   "  Method        : "
+                                << fMethod << "\n"
+                                << msg;
 }

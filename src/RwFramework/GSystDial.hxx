@@ -2,8 +2,8 @@
 #define GRWDIAL_H
 #include <Framework/Messenger/Messenger.h>
 #include <string>
-#include <vector>
 #include <unordered_map>
+#include <vector>
 
 namespace genie {
 namespace rew {
@@ -14,23 +14,23 @@ public:
   GSystDial(const GSystDial &dial) { copy(dial); };
   virtual ~GSystDial();
 
-
   void SetPath(std::string path);
   void SetCalculator(std::string calculator);
   void SetReweightMethod(std::string method);
   void SetOneSigma(double p);
+  void SetVariance(double p);
   void SetCurrentSigma(double value);
   void SetNominalValue(double value);
-  void SetCovariance( std::unordered_map<std::string, double> cov);
+  void SetCovariance(std::unordered_map<std::string, double> cov);
   void SetMainDial(std::string name);
 
   std::string GetPath() const;
   std::string GetCalculator() const;
   std::string GetMainDial() const;
+  std::string GetDialLocation() const;
   double GetOneSigma() const;
   double GetCurrentSigma() const;
   double GetNominalValue() const;
-  double GetValue() const;
   std::string GetReweightMethod() const;
   std::unordered_map<std::string, double> GetCovariance() const;
   void copy(const GSystDial &dial);

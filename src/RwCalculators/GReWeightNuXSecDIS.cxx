@@ -21,7 +21,7 @@ GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
 
 bool GReWeightNuXSecDIS::AppliesTo(const EventRecord &event) const {
   return event.Summary()->ProcInfo().IsDeepInelastic() &&
-        (!event.Summary()->ExclTag().IsCharmEvent() || fhandleCharm);
+         (!event.Summary()->ExclTag().IsCharmEvent() || fhandleCharm);
 }
 
 double GReWeightNuXSecDIS::CalcWeight(const EventRecord &event) {
@@ -29,7 +29,8 @@ double GReWeightNuXSecDIS::CalcWeight(const EventRecord &event) {
 }
 XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
   Interaction *interaction = event.Summary();
-  if (interaction->ProcInfo().IsWeakCC() || interaction->ProcInfo().IsWeakNC() || interaction->ProcInfo().IsEM())
+  if (interaction->ProcInfo().IsWeakCC() ||
+      interaction->ProcInfo().IsWeakNC() || interaction->ProcInfo().IsEM())
     return fXSecModel;
   else if (interaction->ExclTag().IsCharmEvent() && fhandleCharm)
     return fXSecModelCharm;
@@ -67,21 +68,25 @@ void GReWeightNuXSecDIS::Initialize() {
   CheckConfiguration();
 }
 
-void GReWeightNuXSecDIS::CheckConfiguration(){
+void GReWeightNuXSecDIS::CheckConfiguration() {
   std::string key = "XSecModel@genie::EventGenerator/";
-  RgAlg disAlgIdCC = AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-CC");
+  RgAlg disAlgIdCC =
+      AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-CC");
   AlgId disIdCC(disAlgIdCC);
-  RgAlg disAlgIdNC =  AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-NC");
+  RgAlg disAlgIdNC =
+      AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-NC");
   AlgId disIdNC(disAlgIdNC);
-  RgAlg disAlgIdEM =  AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-EM");
+  RgAlg disAlgIdEM =
+      AlgConfigPool::Instance()->GlobalParameterList()->GetAlg(key + "DIS-EM");
   AlgId disIdEM(disAlgIdEM);
-  if (!(disIdCC.Config() == disIdNC.Config() && disIdCC.Config() == disIdEM.Config())){
-    LOG("GReWeightNuXSecDIS", pNOTICE ) << "Tuning configuration can not be handled, DIS-CC, DIS-NC and DIS-EM have to use the same configuration.";
-    gAbortingInErr=true;
+  if (!(disIdCC.Config() == disIdNC.Config() &&
+        disIdCC.Config() == disIdEM.Config())) {
+    LOG("GReWeightNuXSecDIS", pNOTICE)
+        << "Tuning configuration can not be handled, DIS-CC, DIS-NC and DIS-EM "
+           "have to use the same configuration.";
+    gAbortingInErr = true;
     exit(1);
   }
-
-
 }
 XSecAlgorithmI *
 GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
@@ -141,21 +146,29 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 }
 
 void GReWeightNuXSecDIS::Reconfigure() {
-  fXSecModelReg->Set(fCurrSyst->GetPath(), fCurrSyst->GetValue());
+  for (std::pair<std::string, double> covEntry : fCurrSyst->GetCovariance()) {
+    std::string p = fCurrSyst->GetPath().size() > 0
+                        ? fCurrSyst->GetPath() + "/" + covEntry.first
+                        : covEntry.first;
+    double val = fXSecModelReg->GetDouble(p) *
+                 (1 + fCurrSyst->GetCurrentSigma() * covEntry.second /
+                          fCurrSyst->GetOneSigma());
 #ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pDEBUG)
-      << "Setting dial " << fCurrSyst->GetPath() << " to "
-      << fCurrSyst->GetValue();
+    LOG("GReWeightNuXSecDIS", pNOTICE)
+        << "Setting path " << p << " to value " << val;
 #endif
+    fXSecModelReg->Set(p, val);
+  }
   fXSecModel->Configure(*fXSecModelReg);
 }
-void GReWeightNuXSecDIS::InitDial(){
-  fCurrSyst->SetNominalValue(fXSecModelReg->GetDouble(fCurrSyst->GetPath()));
+void GReWeightNuXSecDIS::InitDial() {
+  fCurrSyst->SetNominalValue(
+      fXSecModelReg->GetDouble(fCurrSyst->GetDialLocation()));
 }
 void GReWeightNuXSecDIS::Reset() {
   fXSecModelReg = new Registry(fXSecModelDef->GetConfig());
   fXSecModel->Configure(*fXSecModelReg);
-  if (fhandleCharm){
+  if (fhandleCharm) {
     fXSecModelCharmReg = new Registry(fXSecModelCharmDef->GetConfig());
     fXSecModelCharm->Configure(*fXSecModelCharmReg);
   }

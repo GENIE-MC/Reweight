@@ -39,8 +39,8 @@ std::string gOptInpFilename =
 std::string
     gOptOutFilename; ///< name for output file (contains the output weight tree)
 std::string selectedDial;
-Long64_t gOptNEvt1;  ///< range of events to process (1st input, if any)
-Long64_t gOptNEvt2;  ///< range of events to process (2nd input, if any)
+Long64_t gOptNEvt1; ///< range of events to process (1st input, if any)
+Long64_t gOptNEvt2; ///< range of events to process (2nd input, if any)
 
 int gOptInpNTwk;      ///< # of tweaking dial values in the specified range
 long int gOptRanSeed; ///< random number seed
@@ -57,8 +57,8 @@ int main(int argc, char **argv) {
   GetCommandLineArgs(argc, argv);
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
-  LOG("grwht", pNOTICE) << "Checking if dial exists: " << selectedDial ;
-  if (!rew::GSyst::Instance()->DialExists(selectedDial)){
+  LOG("grwht", pNOTICE) << "Checking if dial exists: " << selectedDial;
+  if (!rew::GSyst::Instance()->DialExists(selectedDial)) {
     LOG("grwht", pNOTICE) << "Dia does not exist";
     rew::GSyst::Instance()->Print();
     gAbortingInErr = true;
@@ -88,8 +88,12 @@ int main(int argc, char **argv) {
 
   Long64_t nev_in_file = tree->GetEntries();
   calc->GetDial()->Print();
+  calc->GetDial()->SetCurrentSigma(0);
+  calc->Reconfigure();
+  LOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
+                        << ", for sigma " << calc->GetDial()->GetCurrentSigma();
   for (int i = 0; i < 10; i++) {
-    double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 1);
+    double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 2);
     calc->GetDial()->SetCurrentSigma(currsyst);
     calc->Reconfigure();
 
@@ -97,6 +101,11 @@ int main(int argc, char **argv) {
                           << ", for sigma "
                           << calc->GetDial()->GetCurrentSigma();
   }
+  calc->Reset();
+  calc->GetDial()->SetCurrentSigma(0);
+  calc->Reconfigure();
+  LOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
+                        << ", for sigma " << calc->GetDial()->GetCurrentSigma();
   return 0;
 }
 //___________________________________________________________________
@@ -123,7 +132,7 @@ void GetCommandLineArgs(int argc, char **argv) {
     gOptInpFilename = parser.ArgAsString('f');
   }
 
-  if (parser.OptionExists("dial")){
+  if (parser.OptionExists("dial")) {
     selectedDial = parser.ArgAsString("dial");
   } else {
     exit(1);

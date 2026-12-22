@@ -3,23 +3,25 @@
  <path type="string"> SFAlg/DISNuclModel </path>
 
  <!-- JG Nuclear Model parameters -->
- <C0>
+ <JG-NuclModel-c0>
     <Dial  type="string"> JG-NuclModel-c0 </Dial>
     <cov name="JG-NuclModel-c0"  type="double"> 3.96310195e-05 </cov>
     <cov name="JG-NuclModel-c1"  type="double"> 8.11122597e-05 </cov>
     <cov name="JG-NuclModel-c2"  type="double"> 3.32833773e-05 </cov>
- </C0>
+ </JG-NuclModel-c0>
 
  <JG-NuclModel-c1>
-    <JG-NuclModel-c0  type="double"> 8.11122597e-05 </JG-NuclModel-c0>
-    <JG-NuclModel-c1  type="double"> 1.96762146e-04 </JG-NuclModel-c1>
-    <JG-NuclModel-c2  type="double"> 8.73682521e-05 </JG-NuclModel-c2>
+     <Dial  type="string"> JG-NuclModel-c1 </Dial>
+    <cov name="JG-NuclModel-c0"  type="double"> 8.11122597e-05 </cov>
+    <cov name="JG-NuclModel-c1"  type="double"> 1.96762146e-04 </cov>
+    <cov name="JG-NuclModel-c2"  type="double"> 8.73682521e-05 </cov>
  </JG-NuclModel-c1>
 
  <JG-NuclModel-c2>
-    <JG-NuclModel-c0  type="double"> 3.32833773e-05 </JG-NuclModel-c0>
-    <JG-NuclModel-c1  type="double"> 8.73682521e-05 </JG-NuclModel-c1>
-    <JG-NuclModel-c2  type="double"> 4.15207794e-05 </JG-NuclModel-c2>
+    <Dial  type="string"> JG-NuclModel-c2 </Dial>
+    <cov name="JG-NuclModel-c0"  type="double"> 3.32833773e-05 </cov>
+    <cov name="JG-NuclModel-c1"  type="double"> 8.73682521e-05 </cov>
+    <cov name="JG-NuclModel-c2"  type="double"> 4.15207794e-05 </cov>
  </JG-NuclModel-c2>
 
 

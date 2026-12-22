@@ -4,7 +4,6 @@
 #include <Framework/Utils/StringUtils.h>
 #include <Framework/Utils/XmlParserUtils.h>
 #include <iomanip>
-#include <TMath.h>
 
 namespace genie {
 namespace rew {
@@ -90,31 +89,30 @@ GSystDial GSyst::GetDial(std::string dial) {
   }
   std::string path = genie::utils::xml::GetString(xmlDoc, "Dials/path");
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Found path " << path;
+  LOG("GSyst", pNOTICE) << "Found path " << path << "(size = " << path.size()
+                        << ")";
 #endif
+  rval.SetPath(path);
 
-  rval.SetCalculator(
-      genie::utils::xml::GetString(xmlDoc, "Dials/calculator"));
+  rval.SetCalculator(genie::utils::xml::GetString(xmlDoc, "Dials/calculator"));
 #ifdef DEBUG_MESSAGES
   LOG("GSyst", pNOTICE) << "Found calculator " << rval.GetCalculator();
 #endif
   std::string dialNode = "Dials/" + dial;
-  rval.SetMainDial(genie::utils::xml::GetString(xmlDoc,dialNode + "/Dial" ));
+  rval.SetMainDial(genie::utils::xml::GetString(xmlDoc, dialNode + "/Dial"));
 #ifdef DEBUG_MESSAGES
   LOG("GSyst", pNOTICE) << "Loading map ";
 #endif
-  rval.SetCovariance(genie::utils::xml::GetMap<
-        std::unordered_map<std::string, double> >(
-            xmlDoc,
-            dialNode,
-            "cov",
-            "name",
-            [](const string &s) { return std::stod(s); }));
+  rval.SetCovariance(
+      genie::utils::xml::GetMap<std::unordered_map<std::string, double>>(
+          xmlDoc, dialNode, "cov", "name",
+          [](const string &s) { return std::stod(s); }));
   std::string method =
       genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
+  double Variance = rval.GetCovariance().at(rval.GetMainDial());
+  rval.SetVariance(Variance);
 
-  rval.SetPath(path);
-  if (method != "")
+  if (method.size() > 0)
     rval.SetReweightMethod(method);
 
   xmlFreeDoc(xmlDoc);
@@ -127,16 +125,16 @@ GReWeightModel *GSyst::GetCalculator(GSystDial *dial) {
 }
 
 GReWeightModel *GSyst::GetCalculator(std::string dial) {
-    std::vector<std::string> calc =
-        (dial.find("/") != std::string::npos)
-            ? genie::utils::str::Split(dial, "/")
-            : std::vector<std::string>{dial};
+  std::vector<std::string> calc = (dial.find("/") != std::string::npos)
+                                      ? genie::utils::str::Split(dial, "/")
+                                      : std::vector<std::string>{dial};
   std::string calculator = calc[0];
   std::string config = 1 < calc.size() ? calc[1] : "Default";
   AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {
-    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator << "/" << config;
+    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator
+                         << "/" << config;
     exit(1);
   }
   return dynamic_cast<GReWeightModel *>(algdef);
