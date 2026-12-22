@@ -1,147 +1,147 @@
 <Dials>
- <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
- <path type="double"> SFAlg/DISNuclModel </path>
+   <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
+   <path type="double"> SFAlg/DISNuclModel </path>
 
- <!-- JG Nuclear Model parameters -->
- <JG-NuclModel-c0>
-    <Dial  type="double"> JG-NuclModel-c0 </Dial>
-    <cov name="JG-NuclModel-c0"> 3.96310195e-05 </cov>
-    <cov name="JG-NuclModel-c1"> 8.11122597e-05 </cov>
-    <cov name="JG-NuclModel-c2"> 3.32833773e-05 </cov>
- </JG-NuclModel-c0>
+   <!-- JG Nuclear Model parameters -->
+   <JG-NuclModel-c0>
+      <Dial type="double"> JG-NuclModel-c0 </Dial>
+      <cov name="JG-NuclModel-c0"> 3.96310195e-05 </cov>
+      <cov name="JG-NuclModel-c1"> 8.11122597e-05 </cov>
+      <cov name="JG-NuclModel-c2"> 3.32833773e-05 </cov>
+   </JG-NuclModel-c0>
 
- <JG-NuclModel-c1>
-    <Dial  type="double"> JG-NuclModel-c1 </Dial>
-    <cov name="JG-NuclModel-c0"> 8.11122597e-05 </cov>
-    <cov name="JG-NuclModel-c1"> 1.96762146e-04 </cov>
-    <cov name="JG-NuclModel-c2"> 8.73682521e-05 </cov>
- </JG-NuclModel-c1>
+   <JG-NuclModel-c1>
+      <Dial type="double"> JG-NuclModel-c1 </Dial>
+      <cov name="JG-NuclModel-c0"> 8.11122597e-05 </cov>
+      <cov name="JG-NuclModel-c1"> 1.96762146e-04 </cov>
+      <cov name="JG-NuclModel-c2"> 8.73682521e-05 </cov>
+   </JG-NuclModel-c1>
 
- <JG-NuclModel-c2>
-    <Dial  type="double"> JG-NuclModel-c2 </Dial>
-    <cov name="JG-NuclModel-c0"> 3.32833773e-05 </cov>
-    <cov name="JG-NuclModel-c1"> 8.73682521e-05 </cov>
-    <cov name="JG-NuclModel-c2"> 4.15207794e-05 </cov>
- </JG-NuclModel-c2>
+   <JG-NuclModel-c2>
+      <Dial type="double"> JG-NuclModel-c2 </Dial>
+      <cov name="JG-NuclModel-c0"> 3.32833773e-05 </cov>
+      <cov name="JG-NuclModel-c1"> 8.73682521e-05 </cov>
+      <cov name="JG-NuclModel-c2"> 4.15207794e-05 </cov>
+   </JG-NuclModel-c2>
 
- <!-- Alpha(x) parameters -->
+   <!-- Alpha(x) parameters -->
 
- <JG-NuclModel-a0>
-    <Dial type="double"> JG-NuclModel-a0 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> 1.62194967e-01 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> -3.75507602e+00 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> 3.51571663e+01 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> -1.75649759e+02 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> 5.16674802e+02 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> -9.23093942e+02 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> 9.84397717e+02 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> -5.75959159e+02 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> 1.42196644e+02 </cov>
- </JG-NuclModel-a0>
+   <JG-NuclModel-a0>
+      <Dial type="double"> JG-NuclModel-a0 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> 1.62194967e-01 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> -3.75507602e+00 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> 3.51571663e+01 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> -1.75649759e+02 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> 5.16674802e+02 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> -9.23093942e+02 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> 9.84397717e+02 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> -5.75959159e+02 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> 1.42196644e+02 </cov>
+   </JG-NuclModel-a0>
 
- <JG-NuclModel-a1>
-    <Dial type="double"> JG-NuclModel-a1 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> -3.75507602e+00 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> 8.72923875e+01 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> -8.20623635e+02 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> 4.11584610e+03 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> -1.21500614e+04 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> 2.17777751e+04 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> -2.32919206e+04 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> 1.36635919e+04 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> -3.38131332e+03 </cov>
- </JG-NuclModel-a1>
+   <JG-NuclModel-a1>
+      <Dial type="double"> JG-NuclModel-a1 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> -3.75507602e+00 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> 8.72923875e+01 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> -8.20623635e+02 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> 4.11584610e+03 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> -1.21500614e+04 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> 2.17777751e+04 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> -2.32919206e+04 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> 1.36635919e+04 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> -3.38131332e+03 </cov>
+   </JG-NuclModel-a1>
 
- <JG-NuclModel-a2>
-    <Dial type="double"> JG-NuclModel-a2 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> 3.51571663e+01 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> -8.20623635e+02 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> 7.74727381e+03 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> -3.90166338e+04 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> 1.15622619e+05 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> -2.07977096e+05 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> 2.23154492e+05 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> -1.31289778e+05 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> 3.25758265e+04 </cov>
- </JG-NuclModel-a2>
+   <JG-NuclModel-a2>
+      <Dial type="double"> JG-NuclModel-a2 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> 3.51571663e+01 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> -8.20623635e+02 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> 7.74727381e+03 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> -3.90166338e+04 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> 1.15622619e+05 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> -2.07977096e+05 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> 2.23154492e+05 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> -1.31289778e+05 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> 3.25758265e+04 </cov>
+   </JG-NuclModel-a2>
 
- <JG-NuclModel-a3>
-    <Dial type="double"> JG-NuclModel-a3 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> -1.75649759e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> 4.11584610e+03 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> -3.90166338e+04 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> 1.97296905e+05 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> -5.86944554e+05 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> 1.05958457e+06 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> -1.14068007e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> 6.73134126e+05 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> -1.67479143e+05 </cov>
- </JG-NuclModel-a3>
+   <JG-NuclModel-a3>
+      <Dial type="double"> JG-NuclModel-a3 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> -1.75649759e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> 4.11584610e+03 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> -3.90166338e+04 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> 1.97296905e+05 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> -5.86944554e+05 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> 1.05958457e+06 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> -1.14068007e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> 6.73134126e+05 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> -1.67479143e+05 </cov>
+   </JG-NuclModel-a3>
 
- <JG-NuclModel-a4>
-    <Dial type="double"> JG-NuclModel-a4 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> 5.16674802e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> -1.21500614e+04 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> 1.15622619e+05 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> -5.86944554e+05 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> 1.75265798e+06 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> -3.17513594e+06 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> 3.42930567e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> -2.02976968e+06 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> 5.06407761e+05 </cov>
- </JG-NuclModel-a4>
+   <JG-NuclModel-a4>
+      <Dial type="double"> JG-NuclModel-a4 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> 5.16674802e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> -1.21500614e+04 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> 1.15622619e+05 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> -5.86944554e+05 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> 1.75265798e+06 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> -3.17513594e+06 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> 3.42930567e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> -2.02976968e+06 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> 5.06407761e+05 </cov>
+   </JG-NuclModel-a4>
 
- <JG-NuclModel-a5>
-    <Dial type="double"> JG-NuclModel-a5 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> -9.23093942e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> 2.17777751e+04 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> -2.07977096e+05 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> 1.05958457e+06 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> -3.17513594e+06 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> 5.77135393e+06 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> -6.25285831e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> 3.71174444e+06 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> -9.28526271e+05 </cov>
- </JG-NuclModel-a5>
+   <JG-NuclModel-a5>
+      <Dial type="double"> JG-NuclModel-a5 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> -9.23093942e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> 2.17777751e+04 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> -2.07977096e+05 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> 1.05958457e+06 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> -3.17513594e+06 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> 5.77135393e+06 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> -6.25285831e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> 3.71174444e+06 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> -9.28526271e+05 </cov>
+   </JG-NuclModel-a5>
 
- <JG-NuclModel-a6>
-    <Dial type="double"> JG-NuclModel-a6 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> 9.84397717e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> -2.32919206e+04 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> 2.23154492e+05 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> -1.14068007e+06 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> 3.42930567e+06 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> -6.25285831e+06 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> 6.79453569e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> -4.04441795e+06 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> 1.01434320e+06 </cov>
- </JG-NuclModel-a6>
+   <JG-NuclModel-a6>
+      <Dial type="double"> JG-NuclModel-a6 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> 9.84397717e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> -2.32919206e+04 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> 2.23154492e+05 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> -1.14068007e+06 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> 3.42930567e+06 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> -6.25285831e+06 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> 6.79453569e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> -4.04441795e+06 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> 1.01434320e+06 </cov>
+   </JG-NuclModel-a6>
 
- <JG-NuclModel-a7>
-    <Dial type="double"> JG-NuclModel-a7 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> -5.75959159e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> 1.36635919e+04 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> -1.31289778e+05 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> 6.73134126e+05 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> -2.02976968e+06 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> 3.71174444e+06 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> -4.04441795e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> 2.41367510e+06 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> -6.06822917e+05 </cov>
- </JG-NuclModel-a7>
+   <JG-NuclModel-a7>
+      <Dial type="double"> JG-NuclModel-a7 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> -5.75959159e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> 1.36635919e+04 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> -1.31289778e+05 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> 6.73134126e+05 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> -2.02976968e+06 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> 3.71174444e+06 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> -4.04441795e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> 2.41367510e+06 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> -6.06822917e+05 </cov>
+   </JG-NuclModel-a7>
 
- <JG-NuclModel-a8>
-    <Dial type="double"> JG-NuclModel-a8 </Dial>
-    <cov name="JG-NuclModel-a0" type="double"> 1.42196644e+02 </cov>
-    <cov name="JG-NuclModel-a1" type="double"> -3.38131332e+03 </cov>
-    <cov name="JG-NuclModel-a2" type="double"> 3.25758265e+04 </cov>
-    <cov name="JG-NuclModel-a3" type="double"> -1.67479143e+05 </cov>
-    <cov name="JG-NuclModel-a4" type="double"> 5.06407761e+05 </cov>
-    <cov name="JG-NuclModel-a5" type="double"> -9.28526271e+05 </cov>
-    <cov name="JG-NuclModel-a6" type="double"> 1.01434320e+06 </cov>
-    <cov name="JG-NuclModel-a7" type="double"> -6.06822917e+05 </cov>
-    <cov name="JG-NuclModel-a8" type="double"> 1.52910672e+05 </cov>
- </JG-NuclModel-a8>
+   <JG-NuclModel-a8>
+      <Dial type="double"> JG-NuclModel-a8 </Dial>
+      <cov name="JG-NuclModel-a0" type="double"> 1.42196644e+02 </cov>
+      <cov name="JG-NuclModel-a1" type="double"> -3.38131332e+03 </cov>
+      <cov name="JG-NuclModel-a2" type="double"> 3.25758265e+04 </cov>
+      <cov name="JG-NuclModel-a3" type="double"> -1.67479143e+05 </cov>
+      <cov name="JG-NuclModel-a4" type="double"> 5.06407761e+05 </cov>
+      <cov name="JG-NuclModel-a5" type="double"> -9.28526271e+05 </cov>
+      <cov name="JG-NuclModel-a6" type="double"> 1.01434320e+06 </cov>
+      <cov name="JG-NuclModel-a7" type="double"> -6.06822917e+05 </cov>
+      <cov name="JG-NuclModel-a8" type="double"> 1.52910672e+05 </cov>
+   </JG-NuclModel-a8>
 </Dials>
 
 <!--
@@ -179,17 +179,13 @@ x     | C(x)*deltaC(x)  | a(x) + deltaa(x)
 0.760   | 1.02720.010   |     —0.0454+0.0036
 0.800   | 1.011%0.010   |     —0.0219+0.0048
 0.840   | 0.994%0.011   |     0.0090+0.0079
-0.880   | 0.970+0.014   |     0.0441+0.0147
-
-========== C(x) ==========
+0.880   | 0.970+0.014   | 0.0441+0.0147 ========== C(x) ==========
 c0 =  0.017000 +/- 0.006295
 c1 =  0.018000 +/- 0.014027
 c2 =  0.005000 +/- 0.006444
 Chi2 = 20.5814034029399
 NDF = 18
-Chi2/NDF = 1.1434113001633277
-
-========== ALPHA(x) ==========
+Chi2/NDF = 1.1434113001633277 ========== ALPHA(x) ==========
 a0 = -0.070000 +/- 0.402734
 a1 =  2.189000 +/- 9.343040
 a2 = -24.667000 +/- 88.018599

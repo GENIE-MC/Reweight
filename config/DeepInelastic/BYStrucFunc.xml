@@ -2,42 +2,42 @@
 
 
 <Dials>
- <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
- <path type="double"> SFAlg </path>
+    <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
+    <path type="double"> SFAlg </path>
 
- <!-- Shared BY00 and BY21 dials -->
- <BY-A>
-     <Dial  type="double"> BY-A </Dial>
-     <cov name="BY-A"> 0.0625 </cov>
- </BY-A>
+    <!-- Shared BY00 and BY21 dials -->
+    <BY-A>
+        <Dial type="double"> BY-A </Dial>
+        <cov name="BY-A"> 0.0625 </cov>
+    </BY-A>
 
- <BY-B>
-     <Dial  type="double"> BY-B </Dial>
-    <cov name="BY-B"> 0.0625 </cov>
- </BY-B>
+    <BY-B>
+        <Dial type="double"> BY-B </Dial>
+        <cov name="BY-B"> 0.0625 </cov>
+    </BY-B>
 
- <BY-Cv1U>
-     <Dial  type="double"> BY-Cv1U </Dial>
-    <cov name="BY-Cv1U"> 0.09 </cov>
- </BY-Cv1U>
+    <BY-Cv1U>
+        <Dial type="double"> BY-Cv1U </Dial>
+        <cov name="BY-Cv1U"> 0.09 </cov>
+    </BY-Cv1U>
 
- <BY-Cv2U>
-     <Dial  type="double"> BY-Cv2U </Dial>
-    <cov name="BY-Cv2U"> 0.09 </cov>
- </BY-Cv2U>
+    <BY-Cv2U>
+        <Dial type="double"> BY-Cv2U </Dial>
+        <cov name="BY-Cv2U"> 0.09 </cov>
+    </BY-Cv2U>
 
-  <IncludeR>
-     <Dial  type="bool"> IncludeR </Dial>
- </IncludeR>
-  <IncludeNuclMod> 
-    <Dial type="bool">   IncludeNuclMod   </Dial>  
-  </IncludeNuclMod>
+    <IncludeR>
+        <Dial type="bool"> IncludeR </Dial>
+    </IncludeR>
+    <IncludeNuclMod>
+        <Dial type="bool">   IncludeNuclMod   </Dial>
+    </IncludeNuclMod>
 
-   <Use2016Corrections> 
-     <Dial type="bool">   Use2016Corrections   </Dial>  
-   </Use2016Corrections>
+    <Use2016Corrections>
+        <Dial type="bool">   Use2016Corrections   </Dial>
+    </Use2016Corrections>
 
- <!-- BY21 dials -->
+    <!-- BY21 dials -->
 
 </Dials>
 
