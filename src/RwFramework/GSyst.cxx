@@ -100,6 +100,19 @@ GSystDial GSyst::GetDial(std::string dial) {
 #endif
   std::string dialNode = "Dials/" + dial;
   rval.SetMainDial(genie::utils::xml::GetString(xmlDoc, dialNode + "/Dial"));
+  std::string method =
+      genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
+  if (method.size() > 0)
+    rval.SetReweightMethod(method);
+
+  rval.SetBinaryDial(
+      genie::utils::xml::GetAttribute(
+          genie::utils::xml::FindNode(xmlDoc, dialNode + "/Dial"), "type") ==
+      "bool");
+  if (rval.GetBinaryDial()) {
+    xmlFreeDoc(xmlDoc);
+    return rval;
+  }
 #ifdef DEBUG_MESSAGES
   SLOG("GSyst", pNOTICE) << "Loading map ";
 #endif
@@ -107,13 +120,9 @@ GSystDial GSyst::GetDial(std::string dial) {
       genie::utils::xml::GetMap<std::unordered_map<std::string, double>>(
           xmlDoc, dialNode, "cov", "name",
           [](const string &s) { return std::stod(s); }));
-  std::string method =
-      genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
+
   double Variance = rval.GetCovariance().at(rval.GetMainDial());
   rval.SetVariance(Variance);
-
-  if (method.size() > 0)
-    rval.SetReweightMethod(method);
 
   xmlFreeDoc(xmlDoc);
 
@@ -130,8 +139,7 @@ GReWeightModel *GSyst::GetCalculator(std::string dial) {
                                       : std::vector<std::string>{dial};
   std::string calculator = calc[0];
   std::string config = 1 < calc.size() ? calc[1] : "Default";
-  SLOG("GSyst", pNOTICE) << "Loaing calculator " << calculator
-                          << "/" << config;
+  SLOG("GSyst", pNOTICE) << "Loaing calculator " << calculator << "/" << config;
   AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {

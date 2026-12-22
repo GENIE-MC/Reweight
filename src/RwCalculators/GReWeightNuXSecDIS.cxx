@@ -46,7 +46,6 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
 void GReWeightNuXSecDIS::Initialize() {
   GetParam("IncludeBYCharm", IncludeBYCharm);
 
-
   AlgConfigPool *pool = AlgConfigPool::Instance();
   Registry *global = pool->GlobalParameterList();
   AlgFactory *algf = AlgFactory::Instance();
@@ -155,19 +154,30 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
 }
 
 void GReWeightNuXSecDIS::Reconfigure() {
-  for (std::pair<std::string, double> covEntry : fCurrSyst->GetCovariance()) {
+  if (fCurrSyst->GetBinaryDial()) {
     std::string p = fCurrSyst->GetPath().size() > 0
-                        ? fCurrSyst->GetPath() + "/" + covEntry.first
-                        : covEntry.first;
-    double val = fCurrSyst->GetCurrentSigma() * covEntry.second /
-                 fCurrSyst->GetOneSigma();
-#ifdef DEBUG_MESSAGES
-    SLOG("GReWeightNuXSecDIS", pNOTICE)
-        << "Setting path " << p << " to value " << val;
-#endif
-    fXSecModelReg->Set(p, fXSecModelRegDef->GetDouble(p) + val);
+                        ? fCurrSyst->GetPath() + "/" + fCurrSyst->GetMainDial()
+                        : fCurrSyst->GetMainDial();
+    bool val = fCurrSyst->GetCurrentSigma() > 0;
+    fXSecModelReg->Set(p, val);
     if (fhandleCharm)
-      fXSecModelCharmReg->Set(p, fXSecModelCharmRegDef->GetDouble(p) + val);
+      fXSecModelCharmReg->Set(p, val);
+  } else {
+    for (std::pair<std::string, double> covEntry : fCurrSyst->GetCovariance()) {
+      std::string p = fCurrSyst->GetPath().size() > 0
+                          ? fCurrSyst->GetPath() + "/" + covEntry.first
+                          : covEntry.first;
+      double val = fCurrSyst->GetCurrentSigma() * covEntry.second /
+                   fCurrSyst->GetOneSigma();
+#ifdef DEBUG_MESSAGES
+      SLOG("GReWeightNuXSecDIS", pNOTICE)
+          << "Setting path " << p << " to value "
+          << fXSecModelRegDef->GetDouble(p) + val;
+#endif
+      fXSecModelReg->Set(p, fXSecModelRegDef->GetDouble(p) + val);
+      if (fhandleCharm)
+        fXSecModelCharmReg->Set(p, fXSecModelCharmRegDef->GetDouble(p) + val);
+    }
   }
   fXSecModel->Configure(*fXSecModelReg);
   if (fhandleCharm)

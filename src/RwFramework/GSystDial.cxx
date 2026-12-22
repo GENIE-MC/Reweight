@@ -57,7 +57,8 @@ std::string GSystDial::GetMainDial() const { return fMainDial; }
 double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 double GSystDial::GetOneSigma() const { return fsigma; }
 double GSystDial::GetNominalValue() const { return fnominalValue; }
-
+bool GSystDial::GetBinaryDial() const { return fBinaryDial; }
+void GSystDial::SetBinaryDial(bool b) { fBinaryDial = b; }
 std::unordered_map<std::string, double> GSystDial::GetCovariance() const {
   return covariance;
 }

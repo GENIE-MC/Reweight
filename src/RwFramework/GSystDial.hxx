@@ -31,6 +31,8 @@ public:
   double GetOneSigma() const;
   double GetCurrentSigma() const;
   double GetNominalValue() const;
+  bool GetBinaryDial() const;
+  void SetBinaryDial(bool b);
   std::string GetReweightMethod() const;
   std::unordered_map<std::string, double> GetCovariance() const;
   void copy(const GSystDial &dial);
@@ -45,6 +47,7 @@ private:
   double fCurrValue = 0.0;
   double fnominalValue = 1.0;
   double fsigma = 0.0;
+  bool fBinaryDial = false;
   std::unordered_map<std::string, double> covariance;
 };
 

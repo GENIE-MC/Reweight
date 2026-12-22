@@ -26,7 +26,6 @@ public:
   void CheckConfiguration();
 
 private:
-
   mutable bool IncludeBYCharm;
   XSecAlgorithmI *GetConfiguredDISModel(const std::string &process,
                                         AlgFactory *algf, Registry *global);

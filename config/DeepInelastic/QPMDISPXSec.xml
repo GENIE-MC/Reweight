@@ -5,23 +5,25 @@
  <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
 
  <DIS-CC-XSecScale>
-    <Dial  type="string"> DIS-CC-XSecScale </Dial>
-    <cov name="DIS-CC-XSecScale"  type="double">  0.01 </cov>
-    <cov name="DIS-NC-XSecScale"  type="double">  0.   </cov> 
-    <cov name="DIS-EM-XSecScale"  type="double">  0.   </cov>
+    <Dial  type="double"> DIS-CC-XSecScale </Dial>
+    <cov name="DIS-CC-XSecScale">  0.01 </cov>
  </DIS-CC-XSecScale>
 
  <DIS-NC-XSecScale>
-    <Dial  type="string"> DIS-NC-XSecScale </Dial>
-    <cov name="DIS-CC-XSecScale"  type="double">  0.   </cov>
-    <cov name="DIS-NC-XSecScale"  type="double">  0.01 </cov> 
-    <cov name="DIS-EM-XSecScale"  type="double">  0.   </cov>
+    <Dial  type="double"> DIS-NC-XSecScale </Dial>
+    <cov name="DIS-NC-XSecScale">  0.01 </cov> 
  </DIS-NC-XSecScale>
 
   <DIS-EM-XSecScale>
-   <Dial  type="string"> DIS-EMC-XSecScale </Dial>
-    <cov name="DIS-CC-XSecScale"  type="double">  0.   </cov>
-    <cov name="DIS-NC-XSecScale"  type="double">  0.   </cov> 
-    <cov name="DIS-EM-XSecScale"  type="double">  0.01 </cov>
+   <Dial  type="double"> DIS-EMC-XSecScale </Dial>
+    <cov name="DIS-EM-XSecScale">  0.01 </cov>
  </DIS-EM-XSecScale>
+
+ <DIS-XSecScale>
+    <Dial  type="double"> DIS-CC-XSecScale </Dial>
+    <cov name="DIS-CC-XSecScale">  0.01 </cov>
+    <cov name="DIS-NC-XSecScale">  0.01   </cov> 
+    <cov name="DIS-EM-XSecScale">  0.01.   </cov>
+</DIS-XSecScale>
+
 </Dials>
