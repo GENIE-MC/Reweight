@@ -57,9 +57,9 @@ int main(int argc, char **argv) {
   GetCommandLineArgs(argc, argv);
   utils::app_init::RandGen(gOptRanSeed);
   // Summarize
-  LOG("grwht", pNOTICE) << "Checking if dial exists: " << selectedDial;
+  SLOG("grwht", pNOTICE) << "Checking if dial exists: " << selectedDial;
   if (!rew::GSyst::Instance()->DialExists(selectedDial)) {
-    LOG("grwht", pNOTICE) << "Dia does not exist";
+    SLOG("grwht", pNOTICE) << "Dia does not exist";
     rew::GSyst::Instance()->Print();
     gAbortingInErr = true;
     exit(1);
@@ -67,15 +67,15 @@ int main(int argc, char **argv) {
   rew::GSystDial dial = rew::GSyst::Instance()->GetDial(selectedDial);
   rew::GReWeightModel *calc = rew::GSyst::Instance()->GetCalculator(&dial);
   calc->SetSystematic(&dial);
-  LOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
+  SLOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
   TTree *tree = 0;
   NtpMCTreeHeader *thdr = 0;
   TFile file(gOptInpFilename.c_str(), "READ");
   tree = dynamic_cast<TTree *>(file.Get("gtree"));
   thdr = dynamic_cast<NtpMCTreeHeader *>(file.Get("header"));
-  LOG("grwght1scan", pNOTICE) << "Input tree header: " << *thdr;
+  SLOG("grwght1scan", pNOTICE) << "Input tree header: " << *thdr;
   if (!tree) {
-    LOG("grwght1scan", pFATAL)
+    SLOG("grwght1scan", pFATAL)
         << "Can't find a GHEP tree in input file: " << file.GetName();
     gAbortingInErr = true;
     PrintSyntax();
@@ -88,29 +88,29 @@ int main(int argc, char **argv) {
 
   Long64_t nev_in_file = tree->GetEntries();
   calc->GetDial()->Print();
-  calc->GetDial()->SetCurrentSigma(0);
-  calc->Reconfigure();
-  LOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
-                        << ", for sigma " << calc->GetDial()->GetCurrentSigma();
+  SLOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
+                         << ", for sigma "
+                         << calc->GetDial()->GetCurrentSigma();
   for (int i = 0; i < 10; i++) {
     double currsyst = RandomGen::Instance()->RndGen().Gaus(0, 2);
     calc->GetDial()->SetCurrentSigma(currsyst);
     calc->Reconfigure();
 
-    LOG("grwht", pNOTICE) << "Weight: " << calc->CalcWeight(event)
-                          << ", for sigma "
-                          << calc->GetDial()->GetCurrentSigma();
+    SLOG("grwht", pNOTICE) << "Weight: " << calc->CalcWeight(event)
+                           << ", for sigma "
+                           << calc->GetDial()->GetCurrentSigma();
   }
   calc->Reset();
   calc->GetDial()->SetCurrentSigma(0);
   calc->Reconfigure();
-  LOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
-                        << ", for sigma " << calc->GetDial()->GetCurrentSigma();
+  SLOG("grwht", pNOTICE) << "Baseline Weight: " << calc->CalcWeight(event)
+                         << ", for sigma "
+                         << calc->GetDial()->GetCurrentSigma();
   return 0;
 }
 //___________________________________________________________________
 void GetCommandLineArgs(int argc, char **argv) {
-  LOG("grwght1scan", pNOTICE) << "*** Parsing command line arguments";
+  SLOG("grwght1scan", pNOTICE) << "*** Parsing command line arguments";
 
   // Common run options. Set defaults and read.
   CmdLnArgParser parser(argc, argv);
@@ -120,15 +120,15 @@ void GetCommandLineArgs(int argc, char **argv) {
   }
   // random number seed
   if (parser.OptionExists("seed")) {
-    LOG("grwght1scan", pINFO) << "Reading random number seed";
+    SLOG("grwght1scan", pINFO) << "Reading random number seed";
     gOptRanSeed = parser.ArgAsLong("seed");
   } else {
-    LOG("grwght1scan", pINFO)
+    SLOG("grwght1scan", pINFO)
         << "Unspecified random number seed - Using default";
     gOptRanSeed = -1;
   }
   if (parser.OptionExists('f')) {
-    LOG("grwght1scan", pINFO) << "Reading event sample filename";
+    SLOG("grwght1scan", pINFO) << "Reading event sample filename";
     gOptInpFilename = parser.ArgAsString('f');
   }
 
@@ -140,13 +140,13 @@ void GetCommandLineArgs(int argc, char **argv) {
 
   // Get the splines file
   if (parser.OptionExists("cross-sections")) {
-    LOG("grwght1scan", pINFO) << "Loading cross-section splines";
+    SLOG("grwght1scan", pINFO) << "Loading cross-section splines";
     std::string spl_file_names = parser.ArgAsString("cross-sections");
     genie::XSecSplineList *xssl = genie::XSecSplineList::Instance();
     std::vector<std::string> files = utils::str::Split(spl_file_names, ",");
     for (size_t i = 0; i < files.size(); ++i) {
       std::string trimmed = utils::str::TrimSpaces(files[i]);
-      LOG("grwght1scan", pINFO) << "Loading spline file: " << trimmed;
+      SLOG("grwght1scan", pINFO) << "Loading spline file: " << trimmed;
       // NOTE: the second argument below is used to merge splines from
       // all input files into a single list. On the first iteration,
       // keep == true, and the contents of the spline list are reset
@@ -155,12 +155,12 @@ void GetCommandLineArgs(int argc, char **argv) {
       xssl->LoadFromXml(trimmed, /*keep=*/i > 0);
     }
   }
-  LOG("grwght1scan", pNOTICE) << "Finished command line";
+  SLOG("grwght1scan", pNOTICE) << "Finished command line";
 }
 
 //_________________________________________________________________________________
 void PrintSyntax(log4cpp::Priority::PriorityLevel p) {
-  LOG("grwght1scan", p) << "\n\n"
-                        << "grwght1scan                  \n";
+  SLOG("grwght1scan", p) << "\n\n"
+                         << "grwght1scan                  \n";
 }
 //_________________________________________________________________________________

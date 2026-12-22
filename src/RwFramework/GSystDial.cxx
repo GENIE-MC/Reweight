@@ -69,20 +69,20 @@ void GSystDial::Print() const {
   for (std::pair<std::string, double> kv : covariance) {
     msg += "  Parameter: " + kv.first + ", cov : " + kv.second + "\n";
   }
-  LOG("GReweigthDial", pNOTICE) << "GReweigthDial:\n"
-                                   "  Path          : "
-                                << fpath
-                                << "\n"
-                                   "  Dial          : "
-                                << fMainDial
-                                << "\n"
-                                   "  Calculator    : "
-                                << fcalculator
-                                << "\n"
-                                   "  Nominal value : "
-                                << fnominalValue << " pm " << fsigma
-                                << "\n"
-                                   "  Method        : "
-                                << fMethod << "\n"
-                                << msg;
+  SLOG("GReweigthDial", pNOTICE) << "GReweigthDial:\n"
+                                    "  Path          : "
+                                 << fpath
+                                 << "\n"
+                                    "  Dial          : "
+                                 << fMainDial
+                                 << "\n"
+                                    "  Calculator    : "
+                                 << fcalculator
+                                 << "\n"
+                                    "  Nominal value : "
+                                 << fnominalValue << " pm " << fsigma
+                                 << "\n"
+                                    "  Method        : "
+                                 << fMethod << "\n"
+                                 << msg;
 }

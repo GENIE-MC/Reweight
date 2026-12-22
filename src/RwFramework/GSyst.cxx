@@ -56,12 +56,12 @@ bool GSyst::InsertMap(std::map<std::string, std::string> dialMap) {
 void GSyst::Print(void) const {
   std::unordered_map<std::string, std::string>::const_iterator it;
 
-  LOG("GSyst", pNOTICE) << "Registered systematic dials: "
-                        << fDialLocations.size();
+  SLOG("GSyst", pNOTICE) << "Registered systematic dials: "
+                         << fDialLocations.size();
 
   for (it = fDialLocations.begin(); it != fDialLocations.end(); ++it) {
-    LOG("GSyst", pNOTICE) << "Dial: " << std::setw(30) << std::left << it->first
-                          << " Location: " << it->second;
+    SLOG("GSyst", pNOTICE) << "Dial: " << std::setw(30) << std::left
+                           << it->first << " Location: " << it->second;
   }
 }
 
@@ -70,38 +70,38 @@ GSystDial GSyst::GetDial(std::string dial) {
   GSystDial rval;
   std::string RW = std::getenv("GENIE_REWEIGHT");
   if (!DialExists(dial)) {
-    LOG("GSyst", pERROR) << "Trying to load non existing dial " << dial
-                         << " check your configs";
+    SLOG("GSyst", pERROR) << "Trying to load non existing dial " << dial
+                          << " check your configs";
 
     gAbortingInErr = true;
     exit(1);
   }
   std::string xmlFile = RW + "/config/" + GetLocation(dial);
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Opening File " << xmlFile;
+  SLOG("GSyst", pNOTICE) << "Opening File " << xmlFile;
 #endif
   xmlDocPtr xmlDoc = xmlParseFile(xmlFile.c_str());
   if (!xmlDoc) {
-    LOG("GSyst", pERROR) << "Could not load XML file: " << xmlFile;
+    SLOG("GSyst", pERROR) << "Could not load XML file: " << xmlFile;
 
     gAbortingInErr = true;
     exit(1);
   }
   std::string path = genie::utils::xml::GetString(xmlDoc, "Dials/path");
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Found path " << path << "(size = " << path.size()
-                        << ")";
+  SLOG("GSyst", pNOTICE) << "Found path " << path << "(size = " << path.size()
+                         << ")";
 #endif
   rval.SetPath(path);
 
   rval.SetCalculator(genie::utils::xml::GetString(xmlDoc, "Dials/calculator"));
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Found calculator " << rval.GetCalculator();
+  SLOG("GSyst", pNOTICE) << "Found calculator " << rval.GetCalculator();
 #endif
   std::string dialNode = "Dials/" + dial;
   rval.SetMainDial(genie::utils::xml::GetString(xmlDoc, dialNode + "/Dial"));
 #ifdef DEBUG_MESSAGES
-  LOG("GSyst", pNOTICE) << "Loading map ";
+  SLOG("GSyst", pNOTICE) << "Loading map ";
 #endif
   rval.SetCovariance(
       genie::utils::xml::GetMap<std::unordered_map<std::string, double>>(
@@ -133,8 +133,8 @@ GReWeightModel *GSyst::GetCalculator(std::string dial) {
   AlgId id(calculator, config);
   Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
   if (!algdef) {
-    LOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator
-                         << "/" << config;
+    SLOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator
+                          << "/" << config;
     exit(1);
   }
   return dynamic_cast<GReWeightModel *>(algdef);

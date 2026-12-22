@@ -17,5 +17,15 @@
    <dial type="double" name="JG-NuclModel-c1">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
    <dial type="double" name="JG-NuclModel-c2">                    DeepInelastic/JGDISNuclearModel.xml            </dial>    
 
+   <dial type="double" name="JG-NuclModel-a0">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a1">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a2">                    DeepInelastic/JGDISNuclearModel.xml            </dial>  
+   <dial type="double" name="JG-NuclModel-a4">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a5">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a6">                    DeepInelastic/JGDISNuclearModel.xml            </dial>  
+   <dial type="double" name="JG-NuclModel-a7">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a8">                    DeepInelastic/JGDISNuclearModel.xml            </dial>
+   <dial type="double" name="JG-NuclModel-a9">                    DeepInelastic/JGDISNuclearModel.xml            </dial>  
+
 
 </dials>

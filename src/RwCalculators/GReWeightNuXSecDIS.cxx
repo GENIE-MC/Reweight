@@ -35,7 +35,7 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
   else if (interaction->ExclTag().IsCharmEvent() && fhandleCharm)
     return fXSecModelCharm;
   else if (AppliesTo(event)) {
-    LOG("GReWeightNuXSecDIS", pFATAL)
+    SLOG("GReWeightNuXSecDIS", pFATAL)
         << "Could not find XSecAlgorithm for an handled event, aborting";
     gAbortingInErr = true;
     exit(1);
@@ -50,20 +50,26 @@ void GReWeightNuXSecDIS::Initialize() {
   fXSecModelDef = GetConfiguredDISModel("DIS-CC", algf, global);
   fXSecModel = GetConfiguredDISModel("DIS-CC", algf, global);
   fXSecModelReg = new Registry(fXSecModelDef->GetConfig());
+  fXSecModelRegDef = new Registry(fXSecModelDef->GetConfig());
+#ifdef DEBUG_MESSAGES
+  fXSecModelReg->Print(std::cout);
+#endif
   std::string key = "XSecModel@genie::EventGenerator/DIS-CC-CHARM";
   AlgId disId(global->GetAlg(key));
   if (disId.Name() == "genie::BYCharmXSec") {
     Algorithm *disXSec = algf->AdoptAlgorithm(disId.Name(), disId.Config());
+    disXSec->AdoptSubstructure();
     fhandleCharm = true;
     fXSecModelCharm = dynamic_cast<XSecAlgorithmI *>(disXSec);
     fXSecModelCharmDef = dynamic_cast<XSecAlgorithmI *>(disXSec);
     fXSecModelCharmReg = new Registry(fXSecModelCharm->GetConfig());
+    fXSecModelCharmRegDef = new Registry(fXSecModelCharm->GetConfig());
 #ifdef DEBUG_MESSAGES
     fXSecModelCharmReg->Print(std::cout);
 #endif
   }
 #ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pDEBUG) << "Checking configuration";
+  SLOG("GReWeightNuXSecDIS", pDEBUG) << "Checking configuration";
 #endif
   CheckConfiguration();
 }
@@ -81,7 +87,7 @@ void GReWeightNuXSecDIS::CheckConfiguration() {
   AlgId disIdEM(disAlgIdEM);
   if (!(disIdCC.Config() == disIdNC.Config() &&
         disIdCC.Config() == disIdEM.Config())) {
-    LOG("GReWeightNuXSecDIS", pNOTICE)
+    SLOG("GReWeightNuXSecDIS", pNOTICE)
         << "Tuning configuration can not be handled, DIS-CC, DIS-NC and DIS-EM "
            "have to use the same configuration.";
     gAbortingInErr = true;
@@ -96,7 +102,7 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   RgAlg disAlgId = global->GetAlg(key);
   AlgId disId(disAlgId);
 #ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pNOTICE)
+  SLOG("GReWeightNuXSecDIS", pNOTICE)
       << "Selected cross-section algorithm: " << disId.Name() << "/"
       << disId.Config();
 #endif
@@ -104,7 +110,7 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   Algorithm *disXSec = algf->AdoptAlgorithm(disId.Name(), disId.Config());
 
   if (!disXSec) {
-    LOG("GReWeightNuXSecDIS", pERROR) << "Could not instantiate " << process;
+    SLOG("GReWeightNuXSecDIS", pERROR) << "Could not instantiate " << process;
     return nullptr;
   }
 
@@ -112,7 +118,7 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   RgAlg modelId = disXSec->GetConfig().GetAlg("DISModel");
   AlgId modelAlgId(modelId);
 #ifdef DEBUG_MESSAGES
-  LOG("GReWeightNuXSecDIS", pINFO)
+  SLOG("GReWeightNuXSecDIS", pINFO)
       << "Selected DIS model: " << modelAlgId.Name() << "/"
       << modelAlgId.Config();
 #endif
@@ -123,7 +129,7 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   delete disXSec;
 
   if (!model) {
-    LOG("GReWeightNuXSecDIS", pERROR)
+    SLOG("GReWeightNuXSecDIS", pERROR)
         << "Could not instantiate DIS model for " << process;
     return nullptr;
   }
@@ -134,7 +140,7 @@ GReWeightNuXSecDIS::GetConfiguredDISModel(const std::string &process,
   XSecAlgorithmI *xsecModel = dynamic_cast<XSecAlgorithmI *>(model);
 
   if (!xsecModel) {
-    LOG("GReWeightNuXSecDIS", pERROR)
+    SLOG("GReWeightNuXSecDIS", pERROR)
         << "Selected model does not implement XSecAlgorithmI: "
         << modelAlgId.Name();
 
@@ -150,21 +156,21 @@ void GReWeightNuXSecDIS::Reconfigure() {
     std::string p = fCurrSyst->GetPath().size() > 0
                         ? fCurrSyst->GetPath() + "/" + covEntry.first
                         : covEntry.first;
-    double val = fXSecModelReg->GetDouble(p) *
-                 (1 + fCurrSyst->GetCurrentSigma() * covEntry.second /
-                          fCurrSyst->GetOneSigma());
+    double val = fCurrSyst->GetCurrentSigma() * covEntry.second /
+                 fCurrSyst->GetOneSigma();
 #ifdef DEBUG_MESSAGES
-    LOG("GReWeightNuXSecDIS", pNOTICE)
+    SLOG("GReWeightNuXSecDIS", pNOTICE)
         << "Setting path " << p << " to value " << val;
 #endif
-    fXSecModelReg->Set(p, val);
+    fXSecModelReg->Set(p, fXSecModelRegDef->GetDouble(p) + val);
+    if (fhandleCharm)
+      fXSecModelCharmReg->Set(p, fXSecModelCharmRegDef->GetDouble(p) + val);
   }
   fXSecModel->Configure(*fXSecModelReg);
+  if (fhandleCharm)
+    fXSecModelCharm->Configure(*fXSecModelCharmReg);
 }
-void GReWeightNuXSecDIS::InitDial() {
-  fCurrSyst->SetNominalValue(
-      fXSecModelReg->GetDouble(fCurrSyst->GetDialLocation()));
-}
+
 void GReWeightNuXSecDIS::Reset() {
   fXSecModelReg = new Registry(fXSecModelDef->GetConfig());
   fXSecModel->Configure(*fXSecModelReg);
@@ -172,5 +178,4 @@ void GReWeightNuXSecDIS::Reset() {
     fXSecModelCharmReg = new Registry(fXSecModelCharmDef->GetConfig());
     fXSecModelCharm->Configure(*fXSecModelCharmReg);
   }
-  InitDial();
 }

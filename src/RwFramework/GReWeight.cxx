@@ -66,7 +66,7 @@ double GReWeight::CalcWeight(const genie::EventRecord &event) {
   for (; it != fWghtCalc.end(); ++it) {
     GReWeightI *wcalc = it->second;
     double w = wcalc->CalcWeight(event);
-    LOG("ReW", pNOTICE) << "Calculator: " << it->first << " => wght = " << w;
+    SLOG("ReW", pNOTICE) << "Calculator: " << it->first << " => wght = " << w;
     weight *= w;
   }
   return weight;

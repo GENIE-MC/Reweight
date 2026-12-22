@@ -45,12 +45,10 @@ public:
 
   //! update the value for the specified nuisance param
   void SetSystematic(GSystDial *syst) {
-    if (syst)
-      fCurrSyst = syst;
-    InitDial();
+    fCurrSyst = syst;
   };
   GSystDial *GetDial() { return fCurrSyst; };
-  virtual void InitDial(void) = 0;
+
   //!  set all nuisance parameters to default values
   virtual void Reset(void) = 0;
 

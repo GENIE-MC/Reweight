@@ -22,7 +22,7 @@ public:
   void Reconfigure(void);
   double CalcWeight(const EventRecord &event);
   XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
-  void InitDial();
+
   void CheckConfiguration();
 
 private:
@@ -34,11 +34,12 @@ private:
   XSecAlgorithmI *fXSecModelDef = nullptr; ///< default model
   XSecAlgorithmI *fXSecModel = nullptr;    ///< tweaked model
   Registry *fXSecModelReg = nullptr;
+  Registry *fXSecModelRegDef = nullptr;
 
   XSecAlgorithmI *fXSecModelCharmDef = nullptr; ///< default model
   XSecAlgorithmI *fXSecModelCharm = nullptr;    ///< tweaked model
   Registry *fXSecModelCharmReg = nullptr;
-
+  Registry *fXSecModelCharmRegDef = nullptr;
   //  XSecAlgorithmI * fXSecModelCharmDef;    ///< default model
   //  XSecAlgorithmI * fXSecModelCharm;       ///< tweaked model
 };

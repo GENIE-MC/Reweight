@@ -25,10 +25,10 @@ GReWeightModel::GReWeightModel(std::string name, std::string config)
 //_______________________________________________________________________________________
 GReWeightModel::~GReWeightModel() {
   if (fFailedWeightCheck && fUseOldWeightFromFile) {
-    LOG("ReW", pWARN) << fName
-                      << ": You used the weights from the files but the"
-                      << " check against the calculated weights failed. Your "
-                         "weights are probably wrong!";
+    SLOG("GReWeightModel", pWARN)
+        << fName << ": You used the weights from the files but the"
+        << " check against the calculated weights failed. Your "
+           "weights are probably wrong!";
   }
 }
 //_______________________________________________________________________________________
@@ -44,6 +44,11 @@ double GReWeightModel::CalcSimpleWeight(const genie::EventRecord &event) {
     return 1;
   Interaction *interaction = event.Summary();
   interaction->KinePtr()->UseSelectedKinematics();
+#ifdef DEBUG_MESSAGES
+  SLOG("GReWeightModel", pWARN)
+      << "Old xsec: " << event.DiffXSec()
+      << ", new: " << GetXSecAlgorithm(event)->XSec(interaction, kPSxyfE);
+#endif
   double wght =
       GetXSecAlgorithm(event)->XSec(interaction, kPSxyfE) / event.DiffXSec();
   interaction->KinePtr()->ClearRunningValues();

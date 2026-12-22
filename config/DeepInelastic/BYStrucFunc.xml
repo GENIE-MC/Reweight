@@ -7,20 +7,23 @@
 
  <!-- Shared BY00 and BY21 dials -->
  <BY-A>
-    <BY-A  type="double"> 0.25 </BY-A>
-    <BY-B  type="double"> 0.   </BY-B>
+     <Dial  type="string"> BY-A </Dial>
+    <cov name="BY-A"  type="double"> 0.0625 </cov>
  </BY-A>
 
  <BY-B>
-    <BY-B  type="double"> 0.25 </BY-B>
+     <Dial  type="string"> BY-B </Dial>
+    <cov name="BY-B"  type="double"> 0.0625 </cov>
  </BY-B>
 
  <BY-Cv1U>
-    <BY-Cv1U  type="double"> 0.3 </BY-Cv1U>
+     <Dial  type="string"> BY-Cv1U </Dial>
+    <cov name="BY-Cv1U"  type="double"> 0.09 </cov>
  </BY-Cv1U>
 
  <BY-Cv2U>
-    <BY-Cv2U  type="double"> 0.3 </BY-Cv2U>
+     <Dial  type="string"> BY-Cv2U </Dial>
+    <cov name="BY-Cv2U"  type="double"> 0.09 </cov>
  </BY-Cv2U>
 
  <!-- BY21 dials -->
