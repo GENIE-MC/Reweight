@@ -91,22 +91,23 @@ GSystDial GSyst::GetDial(std::string dial) {
                          << ")";
 #endif
   rval.SetPath(path);
-
-  rval.SetCalculator(genie::utils::xml::GetString(xmlDoc, "Dials/calculator"));
+  std::string dialNode = "Dials/" + dial;
+  std::string calc =
+      genie::utils::xml::GetString(xmlDoc, dialNode + "/calculator").size() > 0
+          ? genie::utils::xml::GetString(xmlDoc, dialNode + "/calculator")
+          : genie::utils::xml::GetString(xmlDoc, "Dials/calculator");
+  rval.SetCalculator(calc);
 #ifdef DEBUG_MESSAGES
   SLOG("GSyst", pNOTICE) << "Found calculator " << rval.GetCalculator();
 #endif
-  std::string dialNode = "Dials/" + dial;
+
   rval.SetMainDial(genie::utils::xml::GetString(xmlDoc, dialNode + "/Dial"));
-  std::string method =
-      genie::utils::xml::GetString(xmlDoc, dialNode + "/Method");
+  std::string method = genie::utils::xml::GetAttribute(
+      genie::utils::xml::FindNode(xmlDoc, dialNode + "/Dial"), "type");
   if (method.size() > 0)
     rval.SetReweightMethod(method);
 
-  rval.SetBinaryDial(
-      genie::utils::xml::GetAttribute(
-          genie::utils::xml::FindNode(xmlDoc, dialNode + "/Dial"), "type") ==
-      "bool");
+  rval.SetBinaryDial(method == "bool");
   if (rval.GetBinaryDial()) {
     xmlFreeDoc(xmlDoc);
     return rval;
@@ -135,17 +136,18 @@ GReWeightModel *GSyst::GetCalculator(std::string dial) {
   std::vector<std::string> calc = (dial.find("/") != std::string::npos)
                                       ? genie::utils::str::Split(dial, "/")
                                       : std::vector<std::string>{dial};
-  std::string calculator = calc[0];
+
   std::string config = 1 < calc.size() ? calc[1] : "Default";
-  SLOG("GSyst", pINFO) << "Loaing calculator " << calculator << "/" << config;
-  AlgId id(calculator, config);
-  Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(id);
+  SLOG("GSyst", pINFO) << "Loaing calculator " << calc[0] << ", with config: " << config;
+  Algorithm *algdef = AlgFactory::Instance()->AdoptAlgorithm(calc[0], config);
   if (!algdef) {
-    SLOG("GSyst", pERROR) << "Cannot instantiate calculator " << calculator
+    SLOG("GSyst", pERROR) << "Cannot instantiate calculator " << calc[0]
                           << "/" << config;
     exit(1);
   }
-  return dynamic_cast<GReWeightModel *>(algdef);
+  GReWeightModel* rval = dynamic_cast<GReWeightModel *>(algdef);
+  rval->Configure(config);
+  return rval;
 }
 
 } // namespace rew

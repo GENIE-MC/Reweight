@@ -2,9 +2,10 @@
 
 
 <Dials>
-   <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
+   <calculator type="alg"> genie::rew::GReWeightNuXSecDIS/NoCharm </calculator>
 
    <DIS-CC-XSecScale>
+      <calculator type="alg"> genie::rew::GReWeightNuXSecDIS </calculator>
       <Dial type="double"> DIS-CC-XSecScale </Dial>
       <cov name="DIS-CC-XSecScale">  0.01 </cov>
    </DIS-CC-XSecScale>

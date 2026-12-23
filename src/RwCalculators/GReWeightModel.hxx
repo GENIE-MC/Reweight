@@ -57,8 +57,10 @@ public:
   virtual XSecAlgorithmI *GetXSecAlgorithm(const genie::EventRecord &event) = 0;
 
   double CalcSimpleWeight(const genie::EventRecord &event);
-
+  void Configure (const Registry & config);
+  void Configure (std::string param_set);
 protected:
+  virtual void LoadConfig() = 0;
   bool fUseOldWeightFromFile;
   int fNWeightChecksToDo;
   int fNWeightChecksDone;

@@ -3,6 +3,10 @@
 
 <alg_conf>
   <param_set name="Default">
+    <param type="bool" name="IncludeBYCharm">    true </param>
+  </param_set>
+  <param_set name="NoCharm">
     <param type="bool" name="IncludeBYCharm">    false </param>
   </param_set>
+
 </alg_conf>

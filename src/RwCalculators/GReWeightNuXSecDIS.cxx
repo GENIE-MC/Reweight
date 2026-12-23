@@ -10,13 +10,11 @@ using namespace genie;
 using namespace rew;
 
 GReWeightNuXSecDIS::GReWeightNuXSecDIS()
-    : GReWeightModel("genie::rew::GReWeightNuXSecDIS", "Default") {
-  Initialize();
+    : GReWeightModel("genie::rew::GReWeightNuXSecDIS") {
 }
 //____________________________________________________________________________
 GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
     : GReWeightModel("genie::rew::GReWeightNuXSecDIS", config) {
-  Initialize();
 }
 
 bool GReWeightNuXSecDIS::AppliesTo(const EventRecord &event) const {
@@ -43,9 +41,11 @@ XSecAlgorithmI *GReWeightNuXSecDIS::GetXSecAlgorithm(const EventRecord &event) {
     return nullptr;
 }
 
-void GReWeightNuXSecDIS::Initialize() {
+void GReWeightNuXSecDIS::LoadConfig() {
   GetParam("IncludeBYCharm", IncludeBYCharm);
-
+#ifdef DEBUG_MESSAGES
+  GetConfig().Print(std::cout);
+#endif
   AlgConfigPool *pool = AlgConfigPool::Instance();
   Registry *global = pool->GlobalParameterList();
   AlgFactory *algf = AlgFactory::Instance();

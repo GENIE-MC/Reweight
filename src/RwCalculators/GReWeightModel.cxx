@@ -22,6 +22,16 @@ using namespace genie::rew;
 GReWeightModel::GReWeightModel(std::string name) : GReWeightI(name) {}
 GReWeightModel::GReWeightModel(std::string name, std::string config)
     : GReWeightI(name, config) {}
+void GReWeightModel::Configure(const Registry & config)
+{
+  Algorithm::Configure(config);
+  this->LoadConfig();
+}
+void GReWeightModel::Configure(std::string param_set)
+{
+  Algorithm::Configure(param_set);
+  this->LoadConfig();
+}
 //_______________________________________________________________________________________
 GReWeightModel::~GReWeightModel() {
   if (fFailedWeightCheck && fUseOldWeightFromFile) {

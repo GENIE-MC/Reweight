@@ -14,8 +14,6 @@ public:
   GReWeightNuXSecDIS();
   GReWeightNuXSecDIS(std::string config);
   ~GReWeightNuXSecDIS() = default;
-  void Configure(const Registry & /*config*/) {};
-  void Configure(std::string /*param_set*/){};
   // implement the GReWeightI interface
   bool AppliesTo(const EventRecord &event) const;
   void Reset(void);
@@ -23,14 +21,14 @@ public:
   double CalcWeight(const EventRecord &event);
   XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
 
-  void CheckConfiguration();
-
+protected:
+  void LoadConfig();
+  
 private:
+  void CheckConfiguration();
   mutable bool IncludeBYCharm;
   XSecAlgorithmI *GetConfiguredDISModel(const std::string &process,
                                         AlgFactory *algf, Registry *global);
-  void LoadConfig(void) {};
-  void Initialize();
   bool fhandleCharm = false;
   XSecAlgorithmI *fXSecModelDef = nullptr; ///< default model
   XSecAlgorithmI *fXSecModel = nullptr;    ///< tweaked model
@@ -41,8 +39,7 @@ private:
   XSecAlgorithmI *fXSecModelCharm = nullptr;    ///< tweaked model
   Registry *fXSecModelCharmReg = nullptr;
   Registry *fXSecModelCharmRegDef = nullptr;
-  //  XSecAlgorithmI * fXSecModelCharmDef;    ///< default model
-  //  XSecAlgorithmI * fXSecModelCharm;       ///< tweaked model
+
 };
 } // namespace rew
 } // namespace genie
