@@ -26,6 +26,7 @@ public:
 
   std::string GetPath() const;
   std::string GetCalculator() const;
+  std::string GetCalculatorWoConf() const;
   std::string GetMainDial() const;
   std::string GetDialLocation() const;
   double GetOneSigma() const;
@@ -40,9 +41,10 @@ public:
   void Print() const;
 
 private:
-  std::string fMainDial;
+  std::string fMainDial = "";
   std::string fpath = "";
   std::string fcalculator = "";
+  std::string fcalcWoConf = "";
   std::string fMethod = "simple";
   double fCurrValue = 0.0;
   double fnominalValue = 1.0;

@@ -15,6 +15,7 @@
 #include "RwFramework/GSyst.hxx"
 #include <Framework/Algorithm/AlgConfigPool.h>
 #include <Framework/Messenger/Messenger.h>
+#include <Framework/Utils/StringUtils.h>
 #include <TMath.h>
 using namespace genie;
 using namespace genie::rew;
@@ -37,6 +38,10 @@ void GSystDial::copy(const GSystDial &dial) {
 void GSystDial::SetPath(std::string path) { fpath = path; }
 
 void GSystDial::SetCalculator(std::string calculator) {
+  std::vector<std::string> calc = (calculator.find("/") != std::string::npos)
+                                      ? genie::utils::str::Split(calculator, "/")
+                                      : std::vector<std::string>{calculator};
+  fcalcWoConf = calc[0];
   fcalculator = calculator;
 }
 void GSystDial::SetOneSigma(double p) { fsigma = p > 0 ? p : -p; }
@@ -53,6 +58,7 @@ std::string GSystDial::GetDialLocation() const {
   return fpath.size() == 0 ? fMainDial : fpath + "/" + fMainDial;
 }
 std::string GSystDial::GetCalculator() const { return fcalculator; }
+std::string GSystDial::GetCalculatorWoConf() const {return fcalcWoConf;}
 std::string GSystDial::GetMainDial() const { return fMainDial; }
 double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 double GSystDial::GetOneSigma() const { return fsigma; }

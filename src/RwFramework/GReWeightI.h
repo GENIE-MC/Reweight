@@ -40,7 +40,7 @@ public:
 
   //! does the current weight calculator handle the input nuisance param?
   bool IsHandled(GSystDial *syst) const {
-    return syst->GetCalculator() == Id().Name();
+    return syst->GetCalculatorWoConf() == Id().Name();
   };
 
   //! update the value for the specified nuisance param
