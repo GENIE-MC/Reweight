@@ -18,8 +18,8 @@ public:
   std::string GetLocation(std::string);
   void Print() const;
   GSystDial GetDial(std::string dial);
-  GReWeightModel *GetCalculator(GSystDial *dial);
-  GReWeightModel *GetCalculator(std::string dial);
+  GReWeightModel *GetCalculator(const GSystDial *dial);
+  GReWeightModel *GetCalculator(const std::string &dial);
 
 private:
   static GSyst *fInstance;

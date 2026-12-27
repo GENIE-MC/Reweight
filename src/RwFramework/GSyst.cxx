@@ -128,11 +128,11 @@ GSystDial GSyst::GetDial(std::string dial) {
   return rval;
 }
 
-GReWeightModel *GSyst::GetCalculator(GSystDial *dial) {
+GReWeightModel *GSyst::GetCalculator(const GSystDial *dial) {
   return GetCalculator(dial->GetCalculator());
 }
 
-GReWeightModel *GSyst::GetCalculator(std::string dial) {
+GReWeightModel *GSyst::GetCalculator(const std::string &dial) {
   std::vector<std::string> calc = (dial.find("/") != std::string::npos)
                                       ? genie::utils::str::Split(dial, "/")
                                       : std::vector<std::string>{dial};

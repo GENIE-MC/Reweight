@@ -78,7 +78,6 @@ void GReWeight::CleanUp(void) {
     GReWeightI *rw = it->second;
     if (rw) {
       delete rw;
-      rw = 0;
     }
   }
   fWghtCalc.clear();

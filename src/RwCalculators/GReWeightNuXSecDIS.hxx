@@ -12,21 +12,21 @@ namespace rew {
 class GReWeightNuXSecDIS : public GReWeightModel {
 public:
   GReWeightNuXSecDIS();
-  GReWeightNuXSecDIS(std::string config);
+  explicit GReWeightNuXSecDIS(const std::string &config);
   ~GReWeightNuXSecDIS() = default;
   // implement the GReWeightI interface
-  bool AppliesTo(const EventRecord &event) const;
-  void Reset(void);
-  void Reconfigure(void);
-  double CalcWeight(const EventRecord &event);
-  XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event);
+  bool AppliesTo(const EventRecord &event) const override;
+  void Reset(void) override;
+  void Reconfigure(void) override;
+  double CalcWeight(const EventRecord &event) override;
+  XSecAlgorithmI *GetXSecAlgorithm(const EventRecord &event) override;
 
 protected:
-  void LoadConfig();
+  void LoadConfig() override;
   
 private:
   void CheckConfiguration();
-  mutable bool IncludeBYCharm;
+  mutable bool IncludeBYCharm = false;
   XSecAlgorithmI *GetConfiguredDISModel(const std::string &process,
                                         AlgFactory *algf, Registry *global);
   bool fhandleCharm = false;

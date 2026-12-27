@@ -19,8 +19,8 @@ using namespace genie;
 using namespace genie::rew;
 
 //_______________________________________________________________________________________
-GReWeightModel::GReWeightModel(std::string name) : GReWeightI(name) {}
-GReWeightModel::GReWeightModel(std::string name, std::string config)
+GReWeightModel::GReWeightModel(const std::string &name) : GReWeightI(name) {}
+GReWeightModel::GReWeightModel(const std::string &name, const std::string &config)
     : GReWeightI(name, config) {}
 void GReWeightModel::Configure(const Registry & config)
 {

@@ -21,7 +21,7 @@ using namespace genie;
 using namespace genie::rew;
 
 //____________________________________________________________________________
-GSystDial::GSystDial(const std::string dial) {
+GSystDial::GSystDial(const std::string &dial) {
   copy(rew::GSyst::Instance()->GetDial(dial));
 }
 //____________________________________________________________________________
@@ -35,9 +35,9 @@ void GSystDial::copy(const GSystDial &dial) {
   SetNominalValue(dial.GetNominalValue());
   SetReweightMethod(dial.GetReweightMethod());
 }
-void GSystDial::SetPath(std::string path) { fpath = path; }
+void GSystDial::SetPath(const std::string &path) { fpath = path; }
 
-void GSystDial::SetCalculator(std::string calculator) {
+void GSystDial::SetCalculator(const std::string &calculator) {
   std::vector<std::string> calc = (calculator.find("/") != std::string::npos)
                                       ? genie::utils::str::Split(calculator, "/")
                                       : std::vector<std::string>{calculator};
@@ -47,29 +47,29 @@ void GSystDial::SetCalculator(std::string calculator) {
 void GSystDial::SetOneSigma(double p) { fsigma = p > 0 ? p : -p; }
 void GSystDial::SetNominalValue(double value) { fnominalValue = value; }
 void GSystDial::SetCurrentSigma(double value) { fCurrValue = value; }
-void GSystDial::SetReweightMethod(std::string method) { fMethod = method; }
-void GSystDial::SetMainDial(std::string MainDial) { fMainDial = MainDial; }
-void GSystDial::SetCovariance(std::unordered_map<std::string, double> cov) {
+void GSystDial::SetReweightMethod(const std::string &method) { fMethod = method; }
+void GSystDial::SetMainDial(const std::string &MainDial) { fMainDial = MainDial; }
+void GSystDial::SetCovariance(const std::unordered_map<std::string, double> &cov) {
   covariance = cov;
 }
 void GSystDial::SetVariance(double p) { SetOneSigma(TMath::Sqrt(p)); };
-std::string GSystDial::GetPath() const { return fpath; }
+const std::string &GSystDial::GetPath() const { return fpath; }
 std::string GSystDial::GetDialLocation() const {
   return fpath.size() == 0 ? fMainDial : fpath + "/" + fMainDial;
 }
-std::string GSystDial::GetCalculator() const { return fcalculator; }
-std::string GSystDial::GetCalculatorWoConf() const {return fcalcWoConf;}
-std::string GSystDial::GetMainDial() const { return fMainDial; }
+const std::string &GSystDial::GetCalculator() const { return fcalculator; }
+const std::string &GSystDial::GetCalculatorWoConf() const {return fcalcWoConf;}
+const std::string &GSystDial::GetMainDial() const { return fMainDial; }
 double GSystDial::GetCurrentSigma() const { return fCurrValue; }
 double GSystDial::GetOneSigma() const { return fsigma; }
 double GSystDial::GetNominalValue() const { return fnominalValue; }
 bool GSystDial::GetBinaryDial() const { return fBinaryDial; }
 void GSystDial::SetBinaryDial(bool b) { fBinaryDial = b; }
-std::unordered_map<std::string, double> GSystDial::GetCovariance() const {
+const std::unordered_map<std::string, double> &GSystDial::GetCovariance() const {
   return covariance;
 }
 
-std::string GSystDial::GetReweightMethod() const { return fMethod; }
+const std::string &GSystDial::GetReweightMethod() const { return fMethod; }
 
 void GSystDial::Print() const {
   std::string msg = "Covariance: \n";

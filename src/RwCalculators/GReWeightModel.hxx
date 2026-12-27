@@ -29,43 +29,26 @@ namespace rew {
 
 class GReWeightModel : public GReWeightI {
 public:
-  GReWeightModel(std::string name);
-  GReWeightModel(std::string name, std::string config);
+  GReWeightModel(const std::string &name);
+  GReWeightModel(const std::string &name, const std::string &config);
   ~GReWeightModel();
-
-  //! does the current weight calculator handle this type of event?
-  virtual bool AppliesTo(const EventRecord &event) const = 0;
-
-  //!  set all nuisance parameters to default values
-  virtual void Reset(void) = 0;
-
-  //! propagate updated nuisance parameter values to actual MC, etc
-  virtual void Reconfigure(void) = 0;
-
-  //! calculate a weight for the input event using the current nuisance param
-  //! values
-  virtual double CalcWeight(const genie::EventRecord &event) = 0;
-
-  //! Should we calculate the old weight ourselves, or use the one from the
-  //! input tree? Default on.
-  virtual void UseOldWeightFromFile(bool);
-
-  //! If using the weight from the file, how many times should we check by
-  //! calculating it ourself?
-  virtual void SetNWeightChecks(int);
 
   virtual XSecAlgorithmI *GetXSecAlgorithm(const genie::EventRecord &event) = 0;
 
   double CalcSimpleWeight(const genie::EventRecord &event);
-  void Configure (const Registry & config);
-  void Configure (std::string param_set);
+  //! Should we calculate the old weight ourselves, or use the one from the
+  //! input tree? Default on.
+  void UseOldWeightFromFile(bool) override;
+
+  //! If using the weight from the file, how many times should we check by
+  //! calculating it ourself?
+  void SetNWeightChecks(int) override;
+  void Configure (const Registry & config) override;
+  void Configure (std::string param_set) override;
 protected:
   virtual void LoadConfig() = 0;
-  bool fUseOldWeightFromFile;
-  int fNWeightChecksToDo;
-  int fNWeightChecksDone;
-  bool fFailedWeightCheck;
-  std::string fName;
+
+  std::string fName = "";
 };
 
 } // namespace rew

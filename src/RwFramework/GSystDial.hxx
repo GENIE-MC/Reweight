@@ -10,32 +10,32 @@ namespace rew {
 class GSystDial {
 public:
   GSystDial() {};
-  GSystDial(const std::string dial);
+  explicit GSystDial(const std::string &dial);
   GSystDial(const GSystDial &dial) { copy(dial); };
-  virtual ~GSystDial();
+  ~GSystDial();
 
-  void SetPath(std::string path);
-  void SetCalculator(std::string calculator);
-  void SetReweightMethod(std::string method);
+  void SetPath(const std::string &path);
+  void SetCalculator(const std::string &calculator);
+  void SetReweightMethod(const std::string &method);
   void SetOneSigma(double p);
   void SetVariance(double p);
   void SetCurrentSigma(double value);
   void SetNominalValue(double value);
-  void SetCovariance(std::unordered_map<std::string, double> cov);
-  void SetMainDial(std::string name);
+  void SetCovariance(const std::unordered_map<std::string, double> &cov);
+  void SetMainDial(const std::string &name);
 
-  std::string GetPath() const;
-  std::string GetCalculator() const;
-  std::string GetCalculatorWoConf() const;
-  std::string GetMainDial() const;
+  const std::string &GetPath() const;
+  const std::string &GetCalculator() const;
+  const std::string &GetCalculatorWoConf() const;
+  const std::string &GetMainDial() const;
   std::string GetDialLocation() const;
   double GetOneSigma() const;
   double GetCurrentSigma() const;
   double GetNominalValue() const;
   bool GetBinaryDial() const;
   void SetBinaryDial(bool b);
-  std::string GetReweightMethod() const;
-  std::unordered_map<std::string, double> GetCovariance() const;
+  const std::string &GetReweightMethod() const;
+  const std::unordered_map<std::string, double> &GetCovariance() const;
   void copy(const GSystDial &dial);
   // Print the dial information
   void Print() const;

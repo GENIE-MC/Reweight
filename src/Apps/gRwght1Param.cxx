@@ -69,10 +69,10 @@ int main(int argc, char **argv) {
   calc->SetSystematic(&dial);
   SLOG("grwht", pNOTICE) << "Dial is handled " << calc->IsHandled(&dial);
   TTree *tree = 0;
-  NtpMCTreeHeader *thdr = 0;
+  const NtpMCTreeHeader *thdr = 0;
   TFile file(gOptInpFilename.c_str(), "READ");
   tree = dynamic_cast<TTree *>(file.Get("gtree"));
-  thdr = dynamic_cast<NtpMCTreeHeader *>(file.Get("header"));
+  thdr = dynamic_cast<const NtpMCTreeHeader *>(file.Get("header"));
   SLOG("grwght1scan", pNOTICE) << "Input tree header: " << *thdr;
   if (!tree) {
     SLOG("grwght1scan", pFATAL)
@@ -84,7 +84,7 @@ int main(int argc, char **argv) {
   NtpMCEventRecord *mcrec = 0;
   tree->SetBranchAddress("gmcrec", &mcrec);
   tree->GetEntry(0);
-  EventRecord &event = *(mcrec->event);
+  const EventRecord &event = *(mcrec->event);
 
   Long64_t nev_in_file = tree->GetEntries();
   calc->GetDial()->Print();

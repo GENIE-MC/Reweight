@@ -1,12 +1,13 @@
 ```
-cd $GENIE_REWEIGHT
-cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-cppcheck \
-        --enable=style \
-        --check-level=exhaustive \
-        --std=c++20 \
-        --project=build/compile_commands.json \
-        --max-ctu-depth=8
+cmake -S $GENIE_REWEIGHT -B . -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+jq '[.[] | select(.file | (endswith("Dict.cxx") | not))]' \
+    compile_commands.json > compile_commands_cppcheck.json \
+&& cppcheck \
+    --enable=unusedFunction \
+    --check-level=exhaustive \
+    --std=c++20 \
+    --project=compile_commands_cppcheck.json \
+    --max-ctu-depth=8
 ```
 
 

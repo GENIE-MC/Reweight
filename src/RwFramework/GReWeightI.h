@@ -32,14 +32,14 @@ namespace rew {
 
 class GReWeightI : public Algorithm {
 public:
-  GReWeightI(std::string name) : Algorithm(name) {};
-  GReWeightI(std::string name, std::string config) : Algorithm(name, config) {};
+  GReWeightI(std::string name) : Algorithm(name), fCurrSyst(nullptr) {};
+  GReWeightI(std::string name, std::string config) : Algorithm(name, config), fCurrSyst(nullptr) {};
 
   //! does the current weight calculator handle this type of event?
   virtual bool AppliesTo(const EventRecord &event) const = 0;
 
   //! does the current weight calculator handle the input nuisance param?
-  bool IsHandled(GSystDial *syst) const {
+  bool IsHandled(const GSystDial *syst) const {
     return syst->GetCalculatorWoConf() == Id().Name();
   };
 
@@ -68,7 +68,11 @@ public:
   virtual void SetNWeightChecks(int) = 0;
 
 protected:
-  GReWeightI() {}
+  GReWeightI() {};
+  bool fUseOldWeightFromFile = false;
+  int fNWeightChecksToDo = 0;
+  int fNWeightChecksDone = 0;
+  bool fFailedWeightCheck = false;
   GSystDial *fCurrSyst;
 };
 

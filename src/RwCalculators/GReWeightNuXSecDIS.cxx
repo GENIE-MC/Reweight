@@ -13,7 +13,7 @@ GReWeightNuXSecDIS::GReWeightNuXSecDIS()
     : GReWeightModel("genie::rew::GReWeightNuXSecDIS") {
 }
 //____________________________________________________________________________
-GReWeightNuXSecDIS::GReWeightNuXSecDIS(std::string config)
+GReWeightNuXSecDIS::GReWeightNuXSecDIS(const std::string &config)
     : GReWeightModel("genie::rew::GReWeightNuXSecDIS", config) {
 }
 
